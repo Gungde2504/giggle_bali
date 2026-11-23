@@ -43,14 +43,10 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 
 ### Status Saat Ini
 
-- Tahap 0â€“2 selesai (instalasi, struktur folder, database â€” lihat commit `85ce5e1`).
-- Tahap 3, modul **Auth & Role**: selesai (backend + test).
-  - FR-01, FR-02, FR-04 sudah ada dari Breeze + `EnsureUserHasRole` (dibuat di Tahap 1).
-  - FR-03 (User Management) dibangun: lihat poin di atas.
-  - `/register` dinonaktifkan, test `RegistrationDisabledTest` menggantikan `RegistrationTest` bawaan Breeze.
-  - Test baru: `tests/Feature/Auth/{RoleAccessTest,UserManagementTest,RegistrationDisabledTest}.php`.
-  - **Belum dijalankan di mesin Laragon/Docker user** â€” jalankan `php artisan test` sebelum lanjut modul berikutnya.
-- Modul berikutnya (Tahap 3): **Master Menu** (FR-05â€“FR-08).
+- Auth & Role (FR-01-FR-04): **selesai**, teruji (30 test, 15d71ae).
+- Master Menu (FR-05-FR-08): **selesai**, teruji (53 test total, 59f3d75). View ditunda (fokus backend dulu).
+- Resep/BOM (FR-17-FR-18): **selesai**, teruji (62 test total, 9 test baru). Setiap simpan resep = versi baru (product_recipes.is_active + effective_date), bukan edit in-place. View ditunda.
+- Modul berikutnya: **Master Bahan Baku (FR-25-FR-26)**. Catatan: CategoryController sebelumnya cuma menangani type=product; modul ini perlu menangani kategori type=ingredient.
 
 ## Konvensi Kode
 
