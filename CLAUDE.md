@@ -49,7 +49,8 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 - Master Bahan Baku (FR-25-FR-26): **selesai**, teruji (74 test total). Stok hanya diisi saat bahan dibuat (baseline); form ubah bahan TIDAK bisa mengubah current_stock. View ditunda.
 - Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (81 test total, 02473d8). Konfigurasi via config/simulation.php + .env. Anti-duplikasi via transaction_code opsional di TransactionSimulatorService::run(). Scheduler di routes/console.php (everyMinute + withoutOverlapping). Admin TransactionController (FR-14) read-only. View ditunda.
 - Estimasi Kebutuhan Bahan (FR-19): **selesai**, teruji (86 test total). IngredientRequirementService::estimate() murni hitung, TIDAK menyentuh stok (§8.7). Belum ada Controller/route - dipakai modul Produksi/Persediaan nanti.
-- Modul berikutnya: **Produksi (FR-20-FR-24)** - rencana produksi, hasil produksi, pemakaian bahan aktual, waste.
+- Produksi (FR-20-FR-24): **selesai**, teruji (105 test total). StockService::reduce() dibangun di sini (versi minimal, satu titik pengurangan stok §8.8) - method increase()/adjust() ditambahkan nanti di modul Persediaan & Stok, JANGAN dibangun ulang. Plan (FR-20) bisa diedit; Record/IngredientUsage/Waste (FR-21-23) append-only (audit trail). Waste wajib pilih salah satu ingredient_id ATAU product_id. View ditunda.
+- Modul berikutnya: **Persediaan & Stok (FR-27-FR-32)** - lanjutkan StockService (tambah increase() untuk pembelian, adjust() untuk stock opname), StockMovementController, StockCardController, StockOpnameController.
 
 ## Konvensi Kode
 

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-#[Fillable(['ingredient_id', 'type', 'quantity', 'balance_after', 'recorded_by', 'note', 'occurred_at'])]
+#[Fillable(['ingredient_id', 'type', 'quantity', 'balance_after', 'reference_type', 'reference_id', 'recorded_by', 'note', 'occurred_at'])]
 class StockMovement extends Model
 {
     protected function casts(): array
