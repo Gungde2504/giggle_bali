@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:admin_kasir'])
@@ -24,5 +25,8 @@ Route::middleware(['auth', 'role:admin_kasir'])
         Route::delete('menu-categories/{category}', [CategoryController::class, 'destroy'])
             ->name('menu-categories.destroy');
 
-        // Route modul Admin lain (Transaksi, Dashboard) ditambahkan di tahap modul masing-masing.
+        Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
+        Route::get('transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
+
+        // Route modul Admin lain (Dashboard) ditambahkan di tahap modul masing-masing.
     });
