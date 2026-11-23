@@ -1,0 +1,73 @@
+# CLAUDE.md — Giggle Bali Coffee Shop Management System
+
+Baca file ini di setiap sesi sebelum mengerjakan apa pun di project ini.
+
+## Tentang Project
+
+Integrated Coffee Shop Management System untuk Giggle Bali. Stack: **Laravel + Blade + Tailwind CSS + MySQL + Docker**. Menghubungkan 4 kelompok aktivitas: penjualan (simulasi transaksi dummy via Laravel Scheduler), produksi, persediaan, dan pembelian.
+
+Dokumen acuan lengkap ada di `docs/` (atau root project):
+- `PRD.md` — requirement fungsional lengkap (FR-01 s/d FR-44), role & hak akses, aturan bisnis (§8), entitas data (§10).
+- `DESIGN_GUIDELINE.md` — arah visual, palet warna, komponen UI, tipografi, responsiveness.
+- `ALUR_PROSES.md` — alur detail tiap proses (login, simulasi POS, resep, produksi, stok, pembelian, dashboard).
+- `struktur-folder-giggle-bali.md` — **struktur folder final yang wajib diikuti** (app/database/routes/tests) dan urutan pengerjaan Tahap 0–5.
+
+Sebelum mengerjakan modul apa pun, baca bagian relevan di dokumen di atas. Jangan menebak requirement — kalau PRD §15 atau ALUR §16 menandai sesuatu sebagai "perlu divalidasi", tanyakan ke user dulu sebelum mengambil keputusan desain yang sulit dibalik (misal: titik pengurangan stok, apakah butuh approval PO).
+
+## Aturan Struktur Folder (WAJIB)
+
+Ikuti struktur di `struktur-folder-giggle-bali.md` Bagian 2–6 persis sesuai nama dan lokasi folder. Jangan membuat struktur baru atau menaruh file di luar pola ini:
+
+- `app/Http/Controllers/{Auth,Owner,Admin,Production,Warehouse,Report}/` — controller dikelompokkan per modul/role, bukan rata di satu folder.
+- `app/Services/{Simulation,Sales,Recipe,Production,Inventory,Purchasing}/` — **semua logika bisnis wajib di Service**, bukan di controller. Khusus `StockService` (satu titik pengurangan stok), `IngredientRequirementService` (estimasi kebutuhan bahan), dan `TransactionSimulatorService` (simulasi POS) — jangan duplikasi logika ini di tempat lain.
+- `app/Enums/` — Role, TransactionSource, StockMovementType, PurchaseOrderStatus. Jangan pakai string bebas untuk status/role.
+- `app/Console/Commands/Simulation/` — command scheduler terpisah dari HTTP layer.
+- `routes/{auth,owner,admin,production,warehouse}.php` — routes dipecah per role, masing-masing dengan middleware `EnsureUserHasRole`.
+- `resources/views/{auth,owner,admin,production,warehouse,reports}/` — view per role, pakai `components/` (sidebar, topbar, stat-card, status-badge, data-table) untuk elemen berulang.
+- Model = 1:1 dengan tabel di PRD §10. Jangan bikin Model baru di luar daftar itu tanpa alasan jelas.
+
+Kalau ragu struktur sebuah file baru, cek dulu `struktur-folder-giggle-bali.md` sebelum membuatnya di tempat yang terasa "masuk akal" sendiri.
+
+## Urutan Pengerjaan (WAJIB diikuti, jangan loncat tahap)
+
+Detail lengkap ada di `struktur-folder-giggle-bali.md` Bagian 8. Ringkasan:
+
+0. **Instalasi** — Laravel, Tailwind, Breeze, Docker.
+1. **Setup Folder** — buat seluruh folder kosong sesuai struktur di atas (boleh `.gitkeep`), commit sebagai base sebelum menulis logika.
+2. **Database** — migration dari tabel independen → relasi → transaksi → produksi → stok, lalu Model + relasi, lalu Seeder/Factory (minimal 1 user per role + data contoh).
+3. **Backend per modul**, urutannya: Auth & Role → Master Menu → Resep/BOM → Master Bahan Baku → Simulasi Transaksi POS → Estimasi Kebutuhan Bahan → Produksi → Persediaan & Stok → Pembelian & Penerimaan → Dashboard & Laporan.
+4. **Testing Backend** menyusul tiap modul selesai (bukan ditumpuk di akhir): unit test Service berisiko tinggi dulu (`StockService`, `IngredientRequirementService`), lalu idempotensi simulasi, lalu feature test per modul, baru scenario test lintas modul.
+5. **Frontend** terakhir, setelah backend+test tiap modul hijau: layout/komponen dasar → login → view per role (urutan sama seperti Tahap 3) → state loading/empty/error/success → responsive check (desktop→tablet→mobile) → UAT.
+
+Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (untuk backend) teruji. Jangan mengerjakan Frontend untuk modul yang backend-nya belum selesai.
+
+## Konvensi Kode
+
+- Semua aturan bisnis di PRD §8 (anti-duplikasi transaksi, satu titik pengurangan stok, estimasi ≠ pemakaian aktual, konversi satuan eksplisit) harus tercermin di Service, dan punya test yang menegaskannya — bukan cuma komentar.
+- Transaksi simulasi selalu bertanda `source = simulation` (FR-16); jangan sampai tampil seolah data penjualan aktual di view manapun.
+- Validasi di `app/Http/Requests/`, bukan di controller.
+- Tulis migration, Model, dan Service dengan nama yang konsisten dengan entitas di PRD §10 — jangan menyingkat atau mengganti nama sendiri.
+- Setiap halaman punya state loading, empty, error, dan success (DESIGN_GUIDELINE §11) — bukan ditambahkan belakangan.
+
+## Keputusan Desain yang Sudah Divalidasi (jangan tanya ulang)
+
+Hasil validasi untuk ambiguitas di PRD §15 / ALUR §16 yang berdampak ke skema database (Tahap 2):
+
+1. **Lokasi:** Giggle Bali satu lokasi/outlet. Tidak ada tabel `locations`, tidak ada dimensi lokasi di `ingredients`/`stock_movements`/dll.
+2. **Titik potong stok:** stok bahan baku dikurangi **saat pemakaian aktual dicatat** (`ingredient_usages`/`waste_records` → trigger `StockService`), bukan saat transaksi tercatat atau saat rencana produksi dibuat. Estimasi dari transaksi (§8.6-8.7) dan rencana produksi hanya referensi, tidak memotong stok.
+3. **Approval PO:** **tidak perlu** approval Owner/Manager. `PurchaseOrderStatus`: `draft → ordered → partially_received → received`, atau `cancelled`.
+4. **Approval Stock Opname:** **tidak perlu** approval Owner/Manager. Staff Gudang langsung menyimpan penyesuaian (alasan & user tetap wajib dicatat, §8.10).
+
+Keputusan desain skema lain yang mengikuti dari struktur-folder-giggle-bali.md §2-§3 (bukan ditanyakan ke user, tapi perlu diingat supaya konsisten):
+
+- **Tidak ada tabel `goods_receipts`** (tidak tercantum di struktur-folder §3). Penerimaan barang (FR-35/36) direkam lewat kolom `quantity_received` di `purchase_order_items` + baris `stock_movements` (type `in`), bukan tabel terpisah.
+- **Satu tabel `categories` dipakai bersama** untuk kategori menu (FR-06) dan kategori bahan (FR-26), dibedakan lewat kolom `type` (`product`/`ingredient`) — karena struktur-folder §2 hanya mendaftarkan satu Model `Category`.
+- **Konversi satuan (§8.12):** tidak ada tabel konversi (tidak ada di §10 PRD). `recipe_items.unit_id` wajib eksplisit; validasi di Tahap 3 harus menolak jika satuan resep tidak sama dengan `unit_id` dasar ingredient-nya, bukan mengonversi otomatis.
+- **`stock_movements`** adalah satu-satunya ledger pergerakan stok (kolom `reference_type`/`reference_id` polymorphic ke `ingredient_usages`/`waste_records`/`purchase_order_items`/`stock_opname_items`), sesuai prinsip `StockService` = satu titik pengurangan/penambahan stok.
+- **Registrasi publik Breeze (`/register`) belum dibatasi role.** Kolom `users.role` diberi default `staff_gudang` di migration supaya form register bawaan Breeze tidak gagal (tes `RegistrationTest` sempat merah sebelum ini ditambahkan). Ini masih sementara — PRD FR-03 mengisyaratkan akun dikelola Owner/Manager, bukan self-signup bebas. **Harus diputuskan di Tahap 3 (Auth & Role):** apakah `/register` publik dinonaktifkan/diganti alur "Owner membuat akun", atau tetap ada dengan pembatasan role.
+
+## Cara Kerja di Sesi Ini
+
+- Kerjakan satu tahap/modul per permintaan. Kalau user hanya bilang "lanjut", tanyakan tahap/modul apa yang dimaksud jika tidak jelas dari histori sesi.
+- Sebelum mulai satu tahap, buat task list singkat dari rencana tahap tersebut, lalu kerjakan satu per satu.
+- Kalau ada ambiguitas requirement (lihat daftar di PRD §15 dan ALUR §16), tanyakan ke user sebelum mengambil keputusan yang sulit dibalik.
