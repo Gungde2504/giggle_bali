@@ -47,8 +47,9 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 - Master Menu (FR-05-FR-08): **selesai**, teruji (53 test total, 59f3d75). View ditunda (fokus backend dulu).
 - Resep/BOM (FR-17-FR-18): **selesai**, teruji (62 test total, 174ed3b). View ditunda.
 - Master Bahan Baku (FR-25-FR-26): **selesai**, teruji (74 test total). Stok hanya diisi saat bahan dibuat (baseline); form ubah bahan TIDAK bisa mengubah current_stock. View ditunda.
-- Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (87 test total). Konfigurasi via config/simulation.php + .env (SIMULATION_ENABLED, SIMULATION_MIN/MAX_ITEMS, SIMULATION_MIN/MAX_QTY). Anti-duplikasi: TransactionSimulatorService::run() terima transaction_code opsional, skip jika sudah ada. Scheduler: routes/console.php, everyMinute + withoutOverlapping. Admin TransactionController (FR-14) read-only, index/show. View ditunda.
-- Modul berikutnya: **Estimasi Kebutuhan Bahan (FR-17 lanjutan / §8.6-8.7, ALUR §6)**.
+- Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (81 test total, 02473d8). Konfigurasi via config/simulation.php + .env. Anti-duplikasi via transaction_code opsional di TransactionSimulatorService::run(). Scheduler di routes/console.php (everyMinute + withoutOverlapping). Admin TransactionController (FR-14) read-only. View ditunda.
+- Estimasi Kebutuhan Bahan (FR-19): **selesai**, teruji (86 test total). IngredientRequirementService::estimate() murni hitung, TIDAK menyentuh stok (§8.7). Belum ada Controller/route - dipakai modul Produksi/Persediaan nanti.
+- Modul berikutnya: **Produksi (FR-20-FR-24)** - rencana produksi, hasil produksi, pemakaian bahan aktual, waste.
 
 ## Konvensi Kode
 
