@@ -41,6 +41,17 @@ Detail lengkap ada di `struktur-folder-giggle-bali.md` Bagian 8. Ringkasan:
 
 Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (untuk backend) teruji. Jangan mengerjakan Frontend untuk modul yang backend-nya belum selesai.
 
+### Status Saat Ini
+
+- Tahap 0–2 selesai (instalasi, struktur folder, database — lihat commit `85ce5e1`).
+- Tahap 3, modul **Auth & Role**: selesai (backend + test).
+  - FR-01, FR-02, FR-04 sudah ada dari Breeze + `EnsureUserHasRole` (dibuat di Tahap 1).
+  - FR-03 (User Management) dibangun: lihat poin di atas.
+  - `/register` dinonaktifkan, test `RegistrationDisabledTest` menggantikan `RegistrationTest` bawaan Breeze.
+  - Test baru: `tests/Feature/Auth/{RoleAccessTest,UserManagementTest,RegistrationDisabledTest}.php`.
+  - **Belum dijalankan di mesin Laragon/Docker user** — jalankan `php artisan test` sebelum lanjut modul berikutnya.
+- Modul berikutnya (Tahap 3): **Master Menu** (FR-05–FR-08).
+
 ## Konvensi Kode
 
 - Semua aturan bisnis di PRD §8 (anti-duplikasi transaksi, satu titik pengurangan stok, estimasi ≠ pemakaian aktual, konversi satuan eksplisit) harus tercermin di Service, dan punya test yang menegaskannya — bukan cuma komentar.
@@ -64,7 +75,9 @@ Keputusan desain skema lain yang mengikuti dari struktur-folder-giggle-bali.md �
 - **Satu tabel `categories` dipakai bersama** untuk kategori menu (FR-06) dan kategori bahan (FR-26), dibedakan lewat kolom `type` (`product`/`ingredient`) — karena struktur-folder §2 hanya mendaftarkan satu Model `Category`.
 - **Konversi satuan (§8.12):** tidak ada tabel konversi (tidak ada di §10 PRD). `recipe_items.unit_id` wajib eksplisit; validasi di Tahap 3 harus menolak jika satuan resep tidak sama dengan `unit_id` dasar ingredient-nya, bukan mengonversi otomatis.
 - **`stock_movements`** adalah satu-satunya ledger pergerakan stok (kolom `reference_type`/`reference_id` polymorphic ke `ingredient_usages`/`waste_records`/`purchase_order_items`/`stock_opname_items`), sesuai prinsip `StockService` = satu titik pengurangan/penambahan stok.
-- **Registrasi publik Breeze (`/register`) belum dibatasi role.** Kolom `users.role` diberi default `staff_gudang` di migration supaya form register bawaan Breeze tidak gagal (tes `RegistrationTest` sempat merah sebelum ini ditambahkan). Ini masih sementara — PRD FR-03 mengisyaratkan akun dikelola Owner/Manager, bukan self-signup bebas. **Harus diputuskan di Tahap 3 (Auth & Role):** apakah `/register` publik dinonaktifkan/diganti alur "Owner membuat akun", atau tetap ada dengan pembatasan role.
+- **Registrasi publik (`/register`) dinonaktifkan (keputusan final, Tahap 3).** Route, `RegisteredUserController`, dan view `auth/register.blade.php` sudah dihapus — `/register` sekarang 404. Tidak ada self-signup. Kolom `users.role` di migration sudah tidak punya default (`staff_gudang` dihapus); role wajib diisi eksplisit saat akun dibuat.
+- **Akun pengguna dibuat lewat User Management milik Owner (FR-03).** `app/Http/Controllers/Owner/UserManagementController.php` (resource: index/create/store/edit/update/destroy) + `app/Http/Requests/User/{StoreUserRequest,UpdateUserRequest}.php` + `app/Policies/UserPolicy.php` (hanya role `owner` yang boleh viewAny/create/update/delete; owner tidak bisa menghapus akunnya sendiri). Route di `routes/owner.php` (`owner.users.*`). View di `resources/views/owner/users/{index,create,edit}.blade.php` masih tampilan minimal (pakai komponen Breeze apa adanya) — akan dipercantik sesuai DESIGN_GUIDELINE di Tahap 5 Frontend, bukan ditulis ulang strukturnya.
+- `app/Http/Controllers/Controller.php` sudah ditambah trait `AuthorizesRequests` (skeleton Laravel 11 tidak menyertakannya secara default) supaya `$this->authorize()` di controller bisa dipakai di seluruh modul berikutnya.
 
 ## Cara Kerja di Sesi Ini
 
