@@ -47,10 +47,11 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 - Master Menu (FR-05-FR-08): **selesai**, teruji (53 test total, 59f3d75). View ditunda (fokus backend dulu).
 - Resep/BOM (FR-17-FR-18): **selesai**, teruji (62 test total, 174ed3b). View ditunda.
 - Master Bahan Baku (FR-25-FR-26): **selesai**, teruji (74 test total). Stok hanya diisi saat bahan dibuat (baseline); form ubah bahan TIDAK bisa mengubah current_stock. View ditunda.
-- Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (81 test total, 02473d8). Konfigurasi via config/simulation.php + .env. Anti-duplikasi via transaction_code opsional di TransactionSimulatorService::run(). Scheduler di routes/console.php (everyMinute + withoutOverlapping). Admin TransactionController (FR-14) read-only. View ditunda.
-- Estimasi Kebutuhan Bahan (FR-19): **selesai**, teruji (86 test total). IngredientRequirementService::estimate() murni hitung, TIDAK menyentuh stok (§8.7). Belum ada Controller/route - dipakai modul Produksi/Persediaan nanti.
-- Produksi (FR-20-FR-24): **selesai**, teruji (105 test total). StockService::reduce() dibangun di sini (versi minimal, satu titik pengurangan stok §8.8) - method increase()/adjust() ditambahkan nanti di modul Persediaan & Stok, JANGAN dibangun ulang. Plan (FR-20) bisa diedit; Record/IngredientUsage/Waste (FR-21-23) append-only (audit trail). Waste wajib pilih salah satu ingredient_id ATAU product_id. View ditunda.
-- Modul berikutnya: **Persediaan & Stok (FR-27-FR-32)** - lanjutkan StockService (tambah increase() untuk pembelian, adjust() untuk stock opname), StockMovementController, StockCardController, StockOpnameController.
+- Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (81 test total, 02473d8). View ditunda.
+- Estimasi Kebutuhan Bahan (FR-19): **selesai**, teruji (86 test total). IngredientRequirementService murni hitung, tidak menyentuh stok.
+- Produksi (FR-20-FR-24): **selesai**, teruji (102 test total, ec2b0ec). StockService::reduce() (satu titik pengurangan stok §8.8). Plan bisa diedit; Record/IngredientUsage/Waste append-only. View ditunda.
+- Persediaan & Stok (FR-27-FR-32): **selesai**, teruji (112 test total). StockService diperluas dengan adjust() (stock opname, tanpa approval sesuai keputusan Tahap 2 §4). StockMovementController & StockCardController read-only (ledger & kartu stok). FR-31 (kedaluwarsa) sudah selesai dari modul Bahan Baku. FR-30 (peringatan stok minimum) baru scope Ingredient::lowStock(), UI-nya nanti di Dashboard/Laporan. increase() untuk pembelian BELUM dibuat - itu di modul Pembelian. View ditunda.
+- Modul berikutnya: **Pembelian & Penerimaan (FR-33-FR-37)** - Supplier, PurchaseOrder (draft->ordered->partially_received->received->cancelled, tanpa approval sesuai keputusan Tahap 2 §3), GoodsReceipt (tambah StockService::increase()).
 
 ## Konvensi Kode
 

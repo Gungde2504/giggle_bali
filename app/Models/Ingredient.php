@@ -70,4 +70,13 @@ class Ingredient extends Model
     {
         return $query->where('is_active', true);
     }
+
+    /**
+     * FR-30: bahan dengan stok di/bawah batas minimum (peringatan stok).
+     * Dipakai nanti di Dashboard Gudang - belum ada view di tahap ini.
+     */
+    public function scopeLowStock(Builder $query): Builder
+    {
+        return $query->whereColumn('current_stock', '<=', 'minimum_stock');
+    }
 }
