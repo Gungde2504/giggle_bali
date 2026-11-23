@@ -10,12 +10,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Satu titik pengurangan/penambahan/penyesuaian stok bahan baku
- * (aturan bisnis §8.8). Jangan duplikasi logika perubahan stok di
- * controller/service lain - selalu lewat sini.
- *
- * Catatan: increase() (pembelian/penerimaan barang, FR-35-36) belum
- * ada - ditambahkan di modul Pembelian & Penerimaan.
+ * Satu titik perubahan stok bahan baku (aturan bisnis §8.8). Jangan
+ * duplikasi logika perubahan stok di controller/service lain - selalu
+ * lewat sini.
  */
 class StockService
 {
@@ -48,6 +45,39 @@ class StockService
             return StockMovement::create([
                 'ingredient_id' => $ingredient->id,
                 'type' => $type,
+                'quantity' => $quantity,
+                'balance_after' => $balanceAfter,
+                'reference_type' => $reference?->getMorphClass(),
+                'reference_id' => $reference?->getKey(),
+                'recorded_by' => $recordedBy,
+                'note' => $note,
+                'occurred_at' => now(),
+            ]);
+        });
+    }
+
+    /**
+     * FR-36, aturan bisnis §8.9: stok bertambah sesuai jumlah yang
+     * BENAR-BENAR diterima (dipanggil dari GoodsReceiptService).
+     *
+     * @param Model|null $reference Baris sumber pergerakan (PurchaseOrderItem).
+     */
+    public function increase(
+        Ingredient $ingredient,
+        float $quantity,
+        ?Model $reference,
+        ?int $recordedBy,
+        ?string $note = null,
+    ): StockMovement {
+        return DB::transaction(function () use ($ingredient, $quantity, $reference, $recordedBy, $note) {
+            $ingredient->refresh();
+
+            $balanceAfter = $ingredient->current_stock + $quantity;
+            $ingredient->update(['current_stock' => $balanceAfter]);
+
+            return StockMovement::create([
+                'ingredient_id' => $ingredient->id,
+                'type' => StockMovementType::In,
                 'quantity' => $quantity,
                 'balance_after' => $balanceAfter,
                 'reference_type' => $reference?->getMorphClass(),

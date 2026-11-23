@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 /**
  * Aturan bisnis §8.8: StockService adalah satu-satunya titik
- * perubahan stok bahan baku (pengurangan & penyesuaian).
+ * perubahan stok bahan baku (pengurangan, penambahan, penyesuaian).
  */
 class StockServiceTest extends TestCase
 {
@@ -45,6 +45,19 @@ class StockServiceTest extends TestCase
 
         $this->assertEquals(50, $ingredient->refresh()->current_stock);
         $this->assertDatabaseCount('stock_movements', 0);
+    }
+
+    public function test_increase_adds_stock_and_records_movement(): void
+    {
+        $unit = Unit::create(['name' => 'Gram', 'symbol' => 'g']);
+        $ingredient = Ingredient::factory()->create(['unit_id' => $unit->id, 'current_stock' => 200]);
+
+        $movement = (new StockService)->increase($ingredient, 800, null, null, 'Test penerimaan');
+
+        $this->assertEquals(1000, $ingredient->refresh()->current_stock);
+        $this->assertSame(StockMovementType::In, $movement->type);
+        $this->assertEquals(800, $movement->quantity);
+        $this->assertEquals(1000, $movement->balance_after);
     }
 
     public function test_adjust_sets_stock_to_physical_quantity_and_records_signed_difference(): void

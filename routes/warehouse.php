@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Warehouse\GoodsReceiptController;
 use App\Http\Controllers\Warehouse\IngredientController;
+use App\Http\Controllers\Warehouse\PurchaseOrderController;
 use App\Http\Controllers\Warehouse\StockCardController;
 use App\Http\Controllers\Warehouse\StockMovementController;
 use App\Http\Controllers\Warehouse\StockOpnameController;
+use App\Http\Controllers\Warehouse\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:staff_gudang'])
@@ -20,5 +23,14 @@ Route::middleware(['auth', 'role:staff_gudang'])
 
         Route::resource('stock-opnames', StockOpnameController::class)->only(['index', 'create', 'store']);
 
-        // Route modul Gudang lain (Supplier, PO, Penerimaan) ditambahkan di tahap modul masing-masing.
+        Route::resource('suppliers', SupplierController::class)->except(['show']);
+
+        Route::resource('purchase-orders', PurchaseOrderController::class)
+            ->parameters(['purchase-orders' => 'purchaseOrder'])
+            ->only(['index', 'create', 'store', 'show']);
+        Route::patch('purchase-orders/{purchaseOrder}/mark-ordered', [PurchaseOrderController::class, 'markAsOrdered'])->name('purchase-orders.mark-ordered');
+        Route::patch('purchase-orders/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->name('purchase-orders.cancel');
+
+        Route::get('purchase-orders/{purchaseOrder}/goods-receipts/create', [GoodsReceiptController::class, 'create'])->name('goods-receipts.create');
+        Route::post('purchase-orders/{purchaseOrder}/goods-receipts', [GoodsReceiptController::class, 'store'])->name('goods-receipts.store');
     });
