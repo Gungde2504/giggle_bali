@@ -43,17 +43,14 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 
 ### Status Saat Ini
 
-- Auth & Role (FR-01-FR-04): **selesai**, teruji (30 test, 15d71ae).
-- Master Menu (FR-05-FR-08): **selesai**, teruji (53 test total, 59f3d75). View ditunda.
-- Resep/BOM (FR-17-FR-18): **selesai**, teruji (62 test total, 174ed3b). View ditunda.
-- Master Bahan Baku (FR-25-FR-26): **selesai**, teruji (74 test total). current_stock hanya diisi saat bahan dibuat. View ditunda.
-- Simulasi Transaksi POS (FR-09-FR-16): **selesai**, teruji (81 test total, 02473d8). View ditunda.
-- Estimasi Kebutuhan Bahan (FR-19): **selesai**, teruji (86 test total). IngredientRequirementService murni hitung.
-- Produksi (FR-20-FR-24): **selesai**, teruji (102 test total, ec2b0ec). StockService::reduce() (§8.8). View ditunda.
-- Persediaan & Stok (FR-27-FR-32): **selesai**, teruji (112 test total). StockService::adjust() (stock opname). StockMovement/StockCard read-only. FR-31 sudah selesai dari modul Bahan Baku. View ditunda.
-- Pembelian & Penerimaan (FR-33-FR-37): **selesai**, teruji (126 test total). StockService::increase() ditambahkan di sini. PO: draft->ordered (aksi terpisah, tanpa approval §3)->partially_received/received (via GoodsReceiptService) atau cancelled (hanya dari draft/ordered). PO tidak bisa diedit setelah dibuat. Penerimaan tidak boleh melebihi sisa quantity_ordered. View ditunda.
-- StockService sekarang LENGKAP (reduce/increase/adjust) - semua modul Tahap 3 yang butuh perubahan stok sudah terhubung.
-- Modul berikutnya: **Dashboard & Laporan (FR-38-FR-44)** - modul backend terakhir di Tahap 3, sebelum masuk Tahap 5 (Frontend).
+**Tahap 3 (Backend per modul) SELESAI SEMUA.** Urutan modul FR-01-FR-44 semuanya sudah dikerjakan & teruji (lihat riwayat commit). Ringkasan akhir:
+
+- Auth & Role, Master Menu, Resep/BOM, Master Bahan Baku, Simulasi Transaksi POS, Estimasi Kebutuhan Bahan, Produksi, Persediaan & Stok, Pembelian & Penerimaan: **selesai**, teruji.
+- Dashboard & Laporan (FR-38-FR-44): **selesai**, teruji (139 test total). SalesReportService (FR-38-40), InventoryReportService (FR-41, reuse Ingredient::lowStock()), ProductionReportService (FR-42). Filter periode via ReportPeriodRequest (FR-43, default bulan berjalan). Route di owner.php (role:owner) - laporan lintas-modul ini khusus Owner/Manager sesuai ALUR §13; role lain sudah punya view data mereka sendiri dari modul masing-masing. FR-44 (ekspor laporan) TIDAK dikerjakan - prioritas Could, format belum ditentukan PRD.
+- StockService LENGKAP (reduce/increase/adjust) sejak modul Pembelian.
+- Semua view/Blade masih DITUNDA di seluruh modul - murni backend (Controller/Service/Request/test) sesuai instruksi 'fokus backend dulu'.
+
+**Tahap berikutnya: Tahap 4 (Testing Backend lintas-modul) atau langsung Tahap 5 (Frontend)** - tanyakan ke user dulu yang mana, karena CLAUDE.md Bagian 8 menyebutkan scenario test lintas-modul (transaksi -> estimasi -> produksi -> stok berkurang satu kali saja) sebelum Frontend, tapi user mungkin ingin langsung ke Frontend karena testing per-modul sudah berjalan sepanjang Tahap 3.
 
 ## Konvensi Kode
 
