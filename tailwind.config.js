@@ -12,7 +12,27 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                surface: '#FFFFFF',
+                page: '#F8FAFC',
+                brand: {
+                    DEFAULT: '#3B82F6',
+                    glow: 'rgba(59, 130, 246, 0.22)',
+                },
+                accent: '#8B5CF6',
+                ink: '#0F172A',
+                subtle: '#64748B',
+                line: '#E2E8F0',
+                success: '#16A34A',
+                warning: '#D97706',
+                danger: '#DC2626',
+            },
+            boxShadow: {
+                card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)',
+                'glow-sm': '0 8px 24px rgba(59, 130, 246, 0.18)',
+                'glow-md': '0 10px 30px rgba(59, 130, 246, 0.28)',
             },
         },
     },

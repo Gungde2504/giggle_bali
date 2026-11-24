@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreIngredientUsageRequest;
 use App\Models\Ingredient;
 use App\Models\IngredientUsage;
+use App\Models\ProductionRecord;
 use App\Services\Inventory\StockService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +29,10 @@ class IngredientUsageController extends Controller
 
     public function create(): View
     {
-        return view('production.ingredient-usages.create');
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+        $productionRecords = ProductionRecord::with('product')->latest('produced_at')->get();
+
+        return view('production.ingredient-usages.create', compact('ingredients', 'productionRecords'));
     }
 
     public function store(StoreIngredientUsageRequest $request, StockService $stockService): RedirectResponse

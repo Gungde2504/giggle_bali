@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Production;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreProductionPlanRequest;
 use App\Http\Requests\Production\UpdateProductionPlanRequest;
+use App\Models\Product;
 use App\Models\ProductionPlan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -23,7 +24,9 @@ class ProductionPlanController extends Controller
 
     public function create(): View
     {
-        return view('production.plans.create');
+        $products = Product::active()->orderBy('name')->get();
+
+        return view('production.plans.create', compact('products'));
     }
 
     public function store(StoreProductionPlanRequest $request): RedirectResponse
@@ -35,7 +38,9 @@ class ProductionPlanController extends Controller
 
     public function edit(ProductionPlan $plan): View
     {
-        return view('production.plans.edit', compact('plan'));
+        $products = Product::active()->orderBy('name')->get();
+
+        return view('production.plans.edit', compact('plan', 'products'));
     }
 
     public function update(UpdateProductionPlanRequest $request, ProductionPlan $plan): RedirectResponse

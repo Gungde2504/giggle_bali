@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Warehouse;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Inventory\StoreStockOpnameRequest;
+use App\Models\Ingredient;
 use App\Models\StockOpname;
 use App\Services\Inventory\StockOpnameService;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,9 @@ class StockOpnameController extends Controller
 
     public function create(): View
     {
-        return view('warehouse.stock-opnames.create');
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+
+        return view('warehouse.stock-opnames.create', compact('ingredients'));
     }
 
     public function store(StoreStockOpnameRequest $request, StockOpnameService $stockOpnameService): RedirectResponse

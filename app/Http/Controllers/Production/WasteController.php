@@ -6,6 +6,8 @@ use App\Enums\StockMovementType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreWasteRequest;
 use App\Models\Ingredient;
+use App\Models\Product;
+use App\Models\ProductionRecord;
 use App\Models\WasteRecord;
 use App\Services\Inventory\StockService;
 use Illuminate\Http\RedirectResponse;
@@ -28,7 +30,11 @@ class WasteController extends Controller
 
     public function create(): View
     {
-        return view('production.waste.create');
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+        $products = Product::active()->orderBy('name')->get();
+        $productionRecords = ProductionRecord::with('product')->latest('produced_at')->get();
+
+        return view('production.waste.create', compact('ingredients', 'products', 'productionRecords'));
     }
 
     public function store(StoreWasteRequest $request, StockService $stockService): RedirectResponse

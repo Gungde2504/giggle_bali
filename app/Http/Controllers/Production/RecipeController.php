@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Production;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Recipe\StoreRecipeRequest;
 use App\Http\Requests\Recipe\UpdateRecipeRequest;
+use App\Models\Ingredient;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +36,9 @@ class RecipeController extends Controller
             'Produk ini sudah punya resep aktif, gunakan ubah resep.'
         );
 
-        return view('production.recipes.create', compact('product'));
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+
+        return view('production.recipes.create', compact('product', 'ingredients'));
     }
 
     public function store(StoreRecipeRequest $request, Product $product): RedirectResponse
@@ -54,8 +57,9 @@ class RecipeController extends Controller
     public function edit(Product $product): View
     {
         $recipe = $product->recipes()->where('is_active', true)->with('items')->firstOrFail();
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
 
-        return view('production.recipes.edit', compact('product', 'recipe'));
+        return view('production.recipes.edit', compact('product', 'recipe', 'ingredients'));
     }
 
     public function update(UpdateRecipeRequest $request, Product $product): RedirectResponse

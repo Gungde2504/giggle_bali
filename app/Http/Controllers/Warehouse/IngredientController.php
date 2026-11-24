@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Warehouse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Ingredient\StoreIngredientRequest;
 use App\Http\Requests\Ingredient\UpdateIngredientRequest;
+use App\Models\Category;
 use App\Models\Ingredient;
+use App\Models\Unit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -27,7 +29,10 @@ class IngredientController extends Controller
 
     public function create(): View
     {
-        return view('warehouse.ingredients.create');
+        $categories = Category::where('type', 'ingredient')->orderBy('name')->get();
+        $units = Unit::orderBy('name')->get();
+
+        return view('warehouse.ingredients.create', compact('categories', 'units'));
     }
 
     public function store(StoreIngredientRequest $request): RedirectResponse
@@ -39,7 +44,10 @@ class IngredientController extends Controller
 
     public function edit(Ingredient $ingredient): View
     {
-        return view('warehouse.ingredients.edit', compact('ingredient'));
+        $categories = Category::where('type', 'ingredient')->orderBy('name')->get();
+        $units = Unit::orderBy('name')->get();
+
+        return view('warehouse.ingredients.edit', compact('ingredient', 'categories', 'units'));
     }
 
     public function update(UpdateIngredientRequest $request, Ingredient $ingredient): RedirectResponse

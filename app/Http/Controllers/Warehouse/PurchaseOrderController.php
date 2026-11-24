@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Warehouse;
 use App\Enums\PurchaseOrderStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Purchasing\StorePurchaseOrderRequest;
+use App\Models\Ingredient;
 use App\Models\PurchaseOrder;
+use App\Models\Supplier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -27,7 +29,10 @@ class PurchaseOrderController extends Controller
 
     public function create(): View
     {
-        return view('warehouse.purchase-orders.create');
+        $suppliers = Supplier::orderBy('name')->get();
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+
+        return view('warehouse.purchase-orders.create', compact('suppliers', 'ingredients'));
     }
 
     public function store(StorePurchaseOrderRequest $request): RedirectResponse
