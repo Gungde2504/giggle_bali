@@ -15,10 +15,23 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-page font-sans text-ink antialiased">
-        <div x-data="{ sidebarOpen: false }" class="min-h-screen">
+        <div
+            x-data="{
+                sidebarOpen: false,
+                sidebarCollapsed: localStorage.getItem('gb_sidebar_collapsed') === '1',
+                toggleSidebarCollapsed() {
+                    this.sidebarCollapsed = !this.sidebarCollapsed;
+                    localStorage.setItem('gb_sidebar_collapsed', this.sidebarCollapsed ? '1' : '0');
+                },
+            }"
+            class="min-h-screen"
+        >
             <x-sidebar />
 
-            <div class="flex min-h-screen flex-col lg:pl-64">
+            <div
+                class="flex min-h-screen flex-col transition-[padding-left] duration-200 ease-out"
+                :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-80'"
+            >
                 <x-topbar
                     :title="$title ?? (isset($header) ? trim(strip_tags($header)) : null)"
                     :description="$description ?? null"

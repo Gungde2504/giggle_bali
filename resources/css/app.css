@@ -6,8 +6,31 @@
     .focus-ring {
         @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
     }
+
+    .skeleton {
+        @apply relative overflow-hidden bg-line/60;
+    }
+
+    .skeleton::after {
+        content: '';
+        @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent animate-shimmer;
+    }
 }
 
 [x-cloak] {
     display: none !important;
+}
+
+/* DESIGN_GUIDELINE §2 "Prinsip Gradient Primary & Animasi": animasi
+   non-esensial dinonaktifkan untuk pengguna yang mengaktifkan
+   prefers-reduced-motion di OS-nya. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

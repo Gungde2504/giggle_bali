@@ -89,6 +89,61 @@ Contoh CSS konseptual:
 }
 ```
 
+### Prinsip Gradient Primary & Animasi
+
+**Gradient primary** memakai 3 titik warna: Electric Blue `#3B82F6` →
+Indigo `#6366F1` → Violet `#8B5CF6`.
+
+Dipakai terbatas pada:
+
+-   Item sidebar yang sedang aktif.
+-   Tombol primary.
+-   Icon chip pada KPI card.
+-   Elemen highlight/aksen pada grafik (garis tren, area fill tipis,
+    titik data yang disorot).
+
+**Bukan** dipakai pada seluruh card, tabel, atau background halaman --
+tetap ikuti aturan "Hindari glow pada seluruh card, tabel, dan teks" di
+atas serta ketentuan kontras pada §10. Badge status tetap memakai warna
+status yang sudah ada (hijau/amber/merah), bukan gradient.
+
+Contoh CSS konseptual:
+
+``` css
+.gradient-primary {
+  background-image: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
+}
+```
+
+**Animasi modern** dipakai secukupnya untuk memperjelas interaksi, bukan
+sebagai hiasan:
+
+-   Transisi hover/focus: 150--200ms, easing `ease`/`ease-out`.
+-   Expand/collapse sidebar: transisi lebar/transform halus.
+-   Count-up angka pada KPI card saat halaman pertama dimuat.
+-   Fade/slide saat data grafik mulai digambar.
+-   Skeleton loading state untuk konten yang masih dimuat (pengganti
+    state loading polos).
+-   Micro-interaction tombol: scale atau opacity halus saat
+    hover/press.
+
+Semua animasi di atas **wajib menghormati** `prefers-reduced-motion`:
+untuk pengguna yang mengaktifkan pengaturan tersebut di OS-nya, animasi
+non-esensial (count-up, fade/slide, shimmer, micro-interaction)
+dinonaktifkan atau dipercepat menjadi instan. Transisi yang menunjang
+fungsi dasar (mis. sidebar expand/collapse) boleh tetap ada tetapi
+durasinya dipersingkat drastis.
+
+``` css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
 ## 3. Tipografi
 
 Gunakan satu keluarga font sans-serif yang mudah dibaca.
@@ -378,6 +433,19 @@ memiliki ruang kosong yang cukup. - Elevation: soft shadow dan border
 tipis. - Glow: subtle, hanya pada elemen interaktif atau highlight. -
 Layout: sidebar dashboard dengan konten modular. - UX: ringkas,
 konsisten, responsif, dan berorientasi pada pekerjaan operasional.
+
+**Pembaruan arah visual (dashboard modern):** - Gradient primary 3-stop
+(Electric Blue → Indigo → Violet) dipakai terbatas pada item sidebar
+aktif, tombol primary, icon chip KPI card, dan aksen grafik -- lihat
+"Prinsip Gradient Primary & Animasi" di §2. - Sidebar memakai pola
+icon-rail + panel menu berkelompok, collapsible, dengan dropdown profil
+mengambang di bagian bawah. - KPI card memakai count-up angka dan
+indikator tren naik/turun. - Grafik memakai tooltip interaktif dan
+animasi fade/slide saat digambar. - Skeleton loading state menggantikan
+state loading polos di komponen yang memuat data. - Semua animasi
+tunduk pada prinsip `prefers-reduced-motion` di §2 -- gradient dan
+animasi adalah aksen, bukan pengganti kontras, hierarki, atau
+keterbacaan yang sudah ditetapkan di §10.
 
 Desain akhir perlu diuji bersama calon pengguna agar informasi penting
 mudah ditemukan dan alur kerja tidak menjadi lebih rumit.

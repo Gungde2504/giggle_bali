@@ -33,7 +33,7 @@
             aria-haspopup="true"
             :aria-expanded="open.toString()"
         >
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-semibold text-brand">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary text-sm font-semibold text-white shadow-glow-sm">
                 {{ Illuminate\Support\Str::of(auth()->user()->name ?? '?')->substr(0, 1)->upper() }}
             </span>
             <span class="hidden text-sm font-medium text-ink sm:block">{{ auth()->user()->name }}</span>

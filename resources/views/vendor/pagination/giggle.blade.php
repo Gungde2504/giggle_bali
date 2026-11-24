@@ -25,7 +25,7 @@
                 @if (is_array($element))
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
-                            <span aria-current="page" class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white shadow-glow-sm">{{ $page }}</span>
+                            <span aria-current="page" class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary text-sm font-semibold text-white shadow-glow-sm">{{ $page }}</span>
                         @else
                             <a href="{{ $url }}" class="focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium text-subtle hover:bg-page hover:text-ink">{{ $page }}</a>
                         @endif
