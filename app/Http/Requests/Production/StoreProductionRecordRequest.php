@@ -21,7 +21,6 @@ class StoreProductionRecordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'production_plan_id' => ['nullable', 'exists:production_plans,id'],
             'product_id' => ['required', 'exists:products,id'],
             'quantity_produced' => ['required', 'numeric', 'min:0.01'],
             'notes' => ['nullable', 'string'],

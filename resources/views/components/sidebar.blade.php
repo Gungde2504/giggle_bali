@@ -26,7 +26,6 @@
             ]],
             ['label' => 'Produksi', 'items' => [
                 ['label' => 'Resep / BOM', 'icon' => 'beaker', 'route' => 'production.recipes.index'],
-                ['label' => 'Rencana Produksi', 'icon' => 'clipboard-list', 'route' => 'production.plans.index'],
                 ['label' => 'Hasil Produksi', 'icon' => 'cube', 'route' => 'production.records.index'],
                 ['label' => 'Pemakaian Bahan', 'icon' => 'arrows-right-left', 'route' => 'production.ingredient-usages.index'],
                 ['label' => 'Waste', 'icon' => 'trash', 'route' => 'production.waste.index'],

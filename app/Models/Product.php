@@ -39,11 +39,6 @@ class Product extends Model
         return $this->hasMany(TransactionItem::class);
     }
 
-    public function productionPlans(): HasMany
-    {
-        return $this->hasMany(ProductionPlan::class);
-    }
-
     public function productionRecords(): HasMany
     {
         return $this->hasMany(ProductionRecord::class);

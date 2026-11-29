@@ -12,7 +12,7 @@
         </div>
 
         <x-data-table
-            :headers="['Produk', 'Rencana Terkait', 'Kuantitas Dihasilkan', 'Waktu', 'Catatan']"
+            :headers="['Produk', 'Kuantitas Dihasilkan', 'Waktu', 'Catatan']"
             :empty="$records->isEmpty()"
             empty-title="Belum ada hasil produksi"
             empty-description="Catat hasil produksi setiap kali selesai memproduksi suatu menu."
@@ -24,9 +24,6 @@
             @foreach ($records as $record)
                 <tr>
                     <td class="whitespace-nowrap px-4 py-3 font-medium text-ink">{{ $record->product->name }}</td>
-                    <td class="whitespace-nowrap px-4 py-3 text-subtle">
-                        {{ $record->productionPlan ? $record->productionPlan->planned_date->format('d/m/Y') : '-' }}
-                    </td>
                     <td class="whitespace-nowrap px-4 py-3 text-ink">{{ number_format($record->quantity_produced, 2, ',', '.') }}</td>
                     <td class="whitespace-nowrap px-4 py-3 text-subtle">{{ $record->produced_at->format('d/m/Y H:i') }}</td>
                     <td class="px-4 py-3 text-subtle">{{ $record->notes ?: '-' }}</td>
@@ -70,23 +67,6 @@
                         />
                     </div>
                     <x-input-error :messages="$errors->get('product_id')" class="mt-2" />
-                </div>
-
-                <div>
-                    <x-input-label for="production_plan_id" value="Rencana Terkait" />
-                    <div class="mt-1">
-                        <x-select-dropdown
-                            id="production_plan_id"
-                            name="production_plan_id"
-                            :options="$plans->map(fn ($plan) => [
-                                'value' => $plan->id,
-                                'label' => $plan->product->name.' — '.$plan->planned_date->format('d/m/Y').' ('.number_format($plan->planned_quantity, 2, ',', '.').')',
-                            ])->all()"
-                            :selected="old('production_plan_id')"
-                            placeholder="Tanpa rencana"
-                        />
-                    </div>
-                    <x-input-error :messages="$errors->get('production_plan_id')" class="mt-2" />
                 </div>
 
                 <div>

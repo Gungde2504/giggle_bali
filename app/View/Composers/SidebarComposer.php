@@ -5,7 +5,7 @@ namespace App\View\Composers;
 use App\Enums\PurchaseOrderStatus;
 use App\Enums\Role;
 use App\Models\Ingredient;
-use App\Models\ProductionPlan;
+use App\Models\ProductionRecord;
 use App\Models\PurchaseOrder;
 use Illuminate\View\View;
 
@@ -55,16 +55,16 @@ class SidebarComposer
 
     private function forStaffProduksi(): array
     {
-        $todayPlans = ProductionPlan::whereDate('planned_date', today())->count();
+        $todayRecords = ProductionRecord::whereDate('produced_at', today())->count();
 
         return [
-            ['production.plans.index' => $todayPlans],
+            ['production.records.index' => $todayRecords],
             [
-                'label' => 'Rencana Hari Ini',
-                'value' => $todayPlans,
-                'description' => 'Rencana produksi yang dijadwalkan untuk hari ini.',
-                'route' => 'production.plans.index',
-                'cta' => 'Lihat Rencana',
+                'label' => 'Hasil Produksi Hari Ini',
+                'value' => $todayRecords,
+                'description' => 'Catatan hasil produksi yang sudah dibuat hari ini.',
+                'route' => 'production.records.index',
+                'cta' => 'Lihat Hasil Produksi',
             ],
         ];
     }

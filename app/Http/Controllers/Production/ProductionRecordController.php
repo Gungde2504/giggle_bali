@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Production;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreProductionRecordRequest;
 use App\Models\Product;
-use App\Models\ProductionPlan;
 use App\Models\ProductionRecord;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -17,19 +16,17 @@ class ProductionRecordController extends Controller
 {
     public function index(): View
     {
-        $records = ProductionRecord::with(['product', 'productionPlan'])->latest('produced_at')->paginate(15);
+        $records = ProductionRecord::with('product')->latest('produced_at')->paginate(15);
         $products = Product::active()->orderBy('name')->get();
-        $plans = ProductionPlan::with('product')->latest('planned_date')->get();
 
-        return view('production.records.index', compact('records', 'products', 'plans'));
+        return view('production.records.index', compact('records', 'products'));
     }
 
     public function create(): View
     {
         $products = Product::active()->orderBy('name')->get();
-        $plans = ProductionPlan::with('product')->latest('planned_date')->get();
 
-        return view('production.records.create', compact('products', 'plans'));
+        return view('production.records.create', compact('products'));
     }
 
     public function store(StoreProductionRecordRequest $request): RedirectResponse

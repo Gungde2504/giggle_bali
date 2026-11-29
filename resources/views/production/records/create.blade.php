@@ -16,19 +16,6 @@
                 </div>
 
                 <div>
-                    <x-input-label for="production_plan_id" value="Rencana Terkait" />
-                    <x-select-input id="production_plan_id" name="production_plan_id" class="mt-1">
-                        <option value="">Tanpa rencana</option>
-                        @foreach ($plans as $plan)
-                            <option value="{{ $plan->id }}" @selected(old('production_plan_id') == $plan->id)>
-                                {{ $plan->product->name }} — {{ $plan->planned_date->format('d/m/Y') }} ({{ number_format($plan->planned_quantity, 2, ',', '.') }})
-                            </option>
-                        @endforeach
-                    </x-select-input>
-                    <x-input-error :messages="$errors->get('production_plan_id')" class="mt-2" />
-                </div>
-
-                <div>
                     <x-input-label for="quantity_produced" value="Kuantitas Dihasilkan" :required="true" />
                     <x-text-input
                         id="quantity_produced"

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['production_plan_id', 'product_id', 'quantity_produced', 'produced_at', 'recorded_by', 'notes'])]
+#[Fillable(['product_id', 'quantity_produced', 'produced_at', 'recorded_by', 'notes'])]
 class ProductionRecord extends Model
 {
     protected function casts(): array
@@ -16,11 +16,6 @@ class ProductionRecord extends Model
             'quantity_produced' => 'decimal:2',
             'produced_at' => 'datetime',
         ];
-    }
-
-    public function productionPlan(): BelongsTo
-    {
-        return $this->belongsTo(ProductionPlan::class);
     }
 
     public function product(): BelongsTo

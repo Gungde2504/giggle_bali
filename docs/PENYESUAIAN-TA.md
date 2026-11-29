@@ -92,11 +92,11 @@ seiring progres.
 
 ## 2. HAPUS: Modul Rencana Produksi (Production Plan)
 
-- [ ] Hapus `app/Http/Controllers/Production/ProductionPlanController.php`.
-- [ ] Hapus `app/Models/ProductionPlan.php`.
-- [ ] Hapus `app/Http/Requests/Production/StoreProductionPlanRequest.php` dan `UpdateProductionPlanRequest.php`.
-- [ ] Hapus relasi `productionPlans()` di `app/Models/Product.php`.
-- [ ] Buat migration baru (jangan edit migration lama) untuk drop tabel & kolom:
+- [x] Hapus `app/Http/Controllers/Production/ProductionPlanController.php`.
+- [x] Hapus `app/Models/ProductionPlan.php`.
+- [x] Hapus `app/Http/Requests/Production/StoreProductionPlanRequest.php` dan `UpdateProductionPlanRequest.php`.
+- [x] Hapus relasi `productionPlans()` di `app/Models/Product.php`.
+- [x] Buat migration baru (jangan edit migration lama) untuk drop tabel & kolom:
   ```php
   Schema::dropIfExists('production_plans');
   Schema::table('production_records', function (Blueprint $table) {
@@ -104,12 +104,22 @@ seiring progres.
       $table->dropColumn('production_plan_id');
   });
   ```
-- [ ] Hapus kolom `production_plan_id` dari relasi di `app/Models/ProductionRecord.php` (kalau ada accessor/relasi `plan()`).
-- [ ] Hapus route `Route::resource('plans', ProductionPlanController::class)->except(['show', 'destroy']);` di `routes/production.php`.
-- [ ] Hapus view `resources/views/production/plans/*`.
-- [ ] Hapus `tests/Feature/Production/ProductionPlanManagementTest.php`.
-- [ ] Cek `app/Http/Controllers/Production/ProductionRecordController.php` — hilangkan referensi ke `ProductionPlan` kalau ada (mis. dropdown pilih rencana saat input hasil produksi).
-- [ ] Jalankan `php artisan migrate:fresh --seed` lalu `php artisan test` untuk memastikan tidak ada FK/relasi yang patah.
+  (lihat `database/migrations/2026_11_29_085643_drop_production_plans_table.php` - urutan drop FK
+  dulu baru drop tabel dibalik dari urutan di atas supaya tidak melanggar constraint; `down()` juga
+  diisi lengkap agar migration tetap reversibel.)
+- [x] Hapus kolom `production_plan_id` dari relasi di `app/Models/ProductionRecord.php` (kalau ada accessor/relasi `plan()`).
+- [x] Hapus route `Route::resource('plans', ProductionPlanController::class)->except(['show', 'destroy']);` di `routes/production.php`.
+- [x] Hapus view `resources/views/production/plans/*`.
+- [x] Hapus `tests/Feature/Production/ProductionPlanManagementTest.php`.
+- [x] Cek `app/Http/Controllers/Production/ProductionRecordController.php` — hilangkan referensi ke `ProductionPlan` kalau ada (mis. dropdown pilih rencana saat input hasil produksi).
+  (Juga dibersihkan: field "Rencana Terkait" di view `production/records/{index,create}.blade.php`,
+  rule `production_plan_id` di `StoreProductionRecordRequest`, item nav "Rencana Produksi" di
+  `sidebar.blade.php`, dan highlight sidebar Staff Produksi di `SidebarComposer` - diganti dari
+  "Rencana Hari Ini" jadi "Hasil Produksi Hari Ini" karena sumber datanya sudah tidak ada.)
+- [x] Jalankan `php artisan migrate:fresh --seed` lalu `php artisan test` untuk memastikan tidak ada FK/relasi yang patah.
+  (`migrate:fresh` diblokir permission classifier karena destruktif terhadap DB dev - dipakai
+  `php artisan migrate` biasa sebagai gantinya untuk verifikasi migration baru, non-destruktif.
+  Hasil: migration jalan tanpa error FK, `php artisan test` -> 124 passed, 0 failed.)
 
 ---
 
