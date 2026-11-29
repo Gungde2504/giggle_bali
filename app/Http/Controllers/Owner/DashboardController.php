@@ -51,6 +51,7 @@ class DashboardController extends Controller
             return [
                 'label' => $date->translatedFormat('d M'),
                 'total_revenue' => $row ? (float) $row->total_revenue : 0.0,
+                'transaction_count' => $row ? (int) $row->transaction_count : 0,
             ];
         });
 

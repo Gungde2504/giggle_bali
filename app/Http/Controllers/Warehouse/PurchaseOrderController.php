@@ -22,9 +22,11 @@ class PurchaseOrderController extends Controller
 {
     public function index(): View
     {
-        $purchaseOrders = PurchaseOrder::with(['supplier', 'items'])->latest('order_date')->paginate(15);
+        $purchaseOrders = PurchaseOrder::with(['supplier', 'items.ingredient'])->latest('order_date')->paginate(15);
+        $suppliers = Supplier::orderBy('name')->get();
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
 
-        return view('warehouse.purchase-orders.index', compact('purchaseOrders'));
+        return view('warehouse.purchase-orders.index', compact('purchaseOrders', 'suppliers', 'ingredients'));
     }
 
     public function create(): View

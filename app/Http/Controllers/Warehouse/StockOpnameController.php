@@ -18,8 +18,9 @@ class StockOpnameController extends Controller
     public function index(): View
     {
         $opnames = StockOpname::with(['performer', 'items.ingredient'])->latest('opname_date')->paginate(15);
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
 
-        return view('warehouse.stock-opnames.index', compact('opnames'));
+        return view('warehouse.stock-opnames.index', compact('opnames', 'ingredients'));
     }
 
     public function create(): View

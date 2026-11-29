@@ -38,9 +38,9 @@
 
                 <div class="flex items-center justify-end gap-2 border-t border-line pt-4">
                     <a href="{{ route('admin.menu.index') }}">
-                        <x-secondary-button type="button">Batal</x-secondary-button>
+                        <x-secondary-button type="button"><x-icon name="x-mark" class="h-4 w-4" />Batal</x-secondary-button>
                     </a>
-                    <x-primary-button>Simpan Perubahan</x-primary-button>
+                    <x-primary-button><x-icon name="clipboard-check" class="h-4 w-4" />Simpan Perubahan</x-primary-button>
                 </div>
             </form>
         </div>

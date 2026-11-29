@@ -79,6 +79,20 @@ Keputusan desain skema lain yang mengikuti dari struktur-folder-giggle-bali.md �
 - **Akun pengguna dibuat lewat User Management milik Owner (FR-03).** `app/Http/Controllers/Owner/UserManagementController.php` (resource: index/create/store/edit/update/destroy) + `app/Http/Requests/User/{StoreUserRequest,UpdateUserRequest}.php` + `app/Policies/UserPolicy.php` (hanya role `owner` yang boleh viewAny/create/update/delete; owner tidak bisa menghapus akunnya sendiri). Route di `routes/owner.php` (`owner.users.*`). View di `resources/views/owner/users/{index,create,edit}.blade.php` masih tampilan minimal (pakai komponen Breeze apa adanya) â€” akan dipercantik sesuai DESIGN_GUIDELINE di Tahap 5 Frontend, bukan ditulis ulang strukturnya.
 - `app/Http/Controllers/Controller.php` sudah ditambah trait `AuthorizesRequests` (skeleton Laravel 11 tidak menyertakannya secara default) supaya `$this->authorize()` di controller bisa dipakai di seluruh modul berikutnya.
 
+## Catatan Operasional: Performa Dev Server Docker (ditambahkan 2026-11-25)
+
+Container `giggle_bali_app` sempat sangat lambat saat reload karena kombinasi: bind-mount seluruh project dari Windows (NTFS) ke Docker Desktop (lambat untuk ribuan file kecil di `vendor/`), dan OPCache nonaktif untuk CLI SAPI (padahal `php artisan serve` jalan sebagai proses CLI long-running). Perbaikan yang sudah diterapkan di `Dockerfile` dan `docker-compose.yml`:
+
+- `vendor/` dipindah ke named volume `giggle_bali_vendor`, bukan lagi ikut bind-mount dari host Windows - supaya autoload Composer tidak lewat translasi filesystem yang lambat.
+- `opcache.enable_cli=1` (plus `validate_timestamps=1`, `revalidate_freq=0`) diaktifkan di `Dockerfile` supaya opcode cache dipakai oleh proses `artisan serve`.
+- `docker/entrypoint.sh` menjalankan `php artisan config:cache` dan `route:cache` setiap container start, baru menjalankan `artisan serve`.
+
+Konsekuensi penting untuk sesi berikutnya (jangan lupa, ini sering bikin bingung kalau tidak diingat):
+
+- Setelah menambah atau mengubah route/controller/config PHP, container HARUS direstart (`docker-compose restart app`) agar cache ter-refresh. Kalau route baru "tidak muncul" atau config lama masih terbaca, cek ini dulu sebelum curiga bug.
+- Perubahan Blade view, CSS, atau JS TIDAK perlu restart container - cukup refresh browser. CSS/JS perlu `npm run dev` jalan di host (bukan di dalam container, Node/Vite tidak ada di image) untuk hot-reload, atau `npm run build` ulang kalau tidak pakai dev server.
+- Kalau `Dockerfile` atau `docker-compose.yml` diubah lagi, jalankan `docker-compose build app` sebelum `docker-compose up -d app`.
+
 ## Cara Kerja di Sesi Ini
 
 - Kerjakan satu tahap/modul per permintaan. Kalau user hanya bilang "lanjut", tanyakan tahap/modul apa yang dimaksud jika tidak jelas dari histori sesi.

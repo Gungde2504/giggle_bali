@@ -24,8 +24,11 @@ class WasteController extends Controller
     public function index(): View
     {
         $wasteRecords = WasteRecord::with(['ingredient', 'product', 'productionRecord'])->latest('wasted_at')->paginate(15);
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+        $products = Product::active()->orderBy('name')->get();
+        $productionRecords = ProductionRecord::with('product')->latest('produced_at')->get();
 
-        return view('production.waste.index', compact('wasteRecords'));
+        return view('production.waste.index', compact('wasteRecords', 'ingredients', 'products', 'productionRecords'));
     }
 
     public function create(): View

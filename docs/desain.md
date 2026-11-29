@@ -68,26 +68,96 @@ pembuatan prototype.
 
 ### Prinsip Penggunaan Glow
 
--   Glow biru lembut pada tombol primary ketika hover atau fokus.
--   Glow tipis pada ikon atau indikator menu aktif.
+**Token "Soft Glow Shadow"** (redesain elevation, berlaku untuk seluruh
+button, card, dan form -- bukan cuma tombol seperti versi sebelumnya):
+
+-   Warna shadow mengikuti warna elemen itu sendiri, **bukan abu-abu
+    polos**: Electric Blue `#3B82F6` untuk elemen primary/brand, hijau
+    Admin `#059669` untuk aksen role Admin/Kasir, merah `#DC2626` untuk
+    aksen danger -- dengan opacity rendah (kira-kira 15--25%, tombol
+    boleh sedikit di atas itu saat hover/fokus karena memang dibuat
+    paling menonjol) supaya shadow terasa menyatu dengan warna elemen,
+    bukan sekadar bayangan abu-abu biasa.
+-   Blur besar, spread kecil/none, offset vertikal positif -- soft,
+    menyebar, bukan tajam/kontras tinggi. Efeknya elemen terlihat
+    sedikit melayang dari background terang `#F8FAFC`/`#FFFFFF`,
+    **bukan** efek neon seperti referensi tombol dark/neon yang pernah
+    dibuat sebelumnya -- itu tetap khusus percobaan lain, bukan arah
+    final tema terang ini (lihat §12).
+-   Diterapkan **berjenjang**, bukan sama rata di semua elemen (lihat
+    tabel token di bawah): tombol paling kuat, lalu Modal/Popup, lalu
+    Card/Form, lalu Dropdown/Kalender paling tipis.
+-   Input field individual (text/select/dsb) **tidak** memakai glow
+    shadow sama sekali -- cukup border fokus warna secondary sesuai
+    §5.3, shadow bukan pengganti indikator fokus itu.
+-   Tetap wajib menghormati aturan kontras teks (§10) -- shadow ini
+    dekorasi elevation, bukan pengganti kontras atau pembeda status.
+
+| Tingkat | Dipakai pada | Token Tailwind | Nilai (contoh warna brand biru) |
+|---|---|---|---|
+| 1. Button (paling kuat) | Primary/secondary/danger button, icon chip KPI aktif | `shadow-glow-sm` (diam) / `shadow-glow-md` (hover/fokus) | `0 8px 24px rgba(59,130,246,.18)` / `0 10px 30px rgba(59,130,246,.28)` |
+| 2. Modal/Popup | Modal konfirmasi, dialog | `shadow-modal` | `0 24px 48px -12px rgba(59,130,246,.16), 0 8px 20px -8px rgba(15,23,42,.12)` |
+| 3. Card/Form | KPI card, card konten, wrapper form | `shadow-card` | `0 2px 4px rgba(15,23,42,.03), 0 12px 28px -10px rgba(59,130,246,.14), inset 0 1px 0 rgba(255,255,255,.6)` |
+| 4. Dropdown/Kalender (paling tipis) | Dropdown menu, select kustom, date picker/kalender | `shadow-dropdown` | `0 8px 16px -6px rgba(59,130,246,.12), 0 2px 6px -2px rgba(15,23,42,.06)` |
+| 5. Input field | Text/select/dsb | *(tidak ada token)* | `shadow-none` + `focus:ring-1 focus:ring-brand` |
+
+Alasan teknis tiap tingkat memakai kombinasi dua lapis shadow (bukan
+satu): satu lapis besar bertint warna brand (identitas "glow"-nya) +
+satu lapis kecil netral `rgba(15,23,42,...)` untuk "contact shadow"
+tipis yang menjaga elemen tetap terasa berpijak di atas permukaan,
+bukan sekadar melayang dalam kabut biru. Pola dua lapis ini mengikuti
+prinsip "Dimensional Layering" (elevation berjenjang, blur & offset
+membesar tiap tingkat) dikombinasikan dengan "Soft UI Evolution" (shadow
+multi-layer yang lebih lembut dari neumorphism, radius 8--12px, transisi
+200--300ms) -- dicari lewat `ui-ux-pro-max --domain style`, bukan
+ditebak manual. Warna tetap mengikuti ketentuan opacity 15--25% di atas
+(bukan abu-abu polos ala kedua referensi tersebut), konsisten dengan
+arah visual "Subtle Glow" yang sudah final di §12.
+
+Role Admin/Kasir memakai rumus dan tingkat blur/offset yang sama persis,
+hanya warnanya diganti hijau Admin `#059669` (lihat token
+`shadow-glow-admin-sm`/`shadow-glow-admin-md` untuk tingkat Button).
+Tingkat Modal/Card/Dropdown tidak dibedakan per role (tetap tint biru
+netral) karena komponennya sendiri (modal, dropdown generik, kalender)
+tidak berubah warna menurut role.
+
+Contoh CSS konseptual (menggantikan contoh lama yang hanya mencakup
+tombol):
+
+``` css
+.glow-button        { box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18); }
+.glow-button:hover,
+.glow-button:focus-visible {
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.28);
+}
+
+.glow-modal {
+  box-shadow: 0 24px 48px -12px rgba(59, 130, 246, 0.16),
+              0 8px 20px -8px rgba(15, 23, 42, 0.12);
+}
+
+.glow-card {
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03),
+              0 12px 28px -10px rgba(59, 130, 246, 0.14),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.glow-dropdown {
+  box-shadow: 0 8px 16px -6px rgba(59, 130, 246, 0.12),
+              0 2px 6px -2px rgba(15, 23, 42, 0.06);
+}
+```
+
 -   Gradient biru ke violet dapat digunakan pada grafik atau elemen
-    dekoratif terbatas.
--   Hindari glow pada seluruh card, tabel, dan teks.
+    dekoratif terbatas (tidak berubah).
+-   **Diperbarui (redesain shadow):** sebelumnya seluruh card/tabel/teks
+    "dihindarkan" dari glow sama sekali. Sekarang Card dan Form
+    container boleh memakai tingkat paling tipis di tabel di atas
+    (bukan nol) -- tapi tabel data (baris/sel) dan teks tetap **tidak**
+    memakai glow sama sekali, hanya card/form pembungkusnya.
 -   Pastikan teks tetap memiliki kontras tinggi dan mudah dibaca.
 -   Status berhasil, peringatan, dan error tetap memakai warna status
     yang konsisten, bukan semuanya diberi warna biru.
-
-Contoh CSS konseptual:
-
-``` css
-.primary-glow {
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
-}
-
-.primary-glow:hover {
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.28);
-}
-```
 
 ### Prinsip Gradient Primary & Animasi
 
@@ -141,6 +211,38 @@ durasinya dipersingkat drastis.
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+```
+
+### Gradient Hero (Latar Panel Besar / Hero Section)
+
+Untuk latar panel besar/hero pada umumnya (bukan aksen kecil seperti tombol
+atau item sidebar), tersedia token terpisah **Gradient Hero**: dua-nada
+biru (tanpa violet), diagonal gelap ke terang, dengan glow lembut di area
+kiri-atas.
+
+-   Base: `linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #38BDF8 100%)`
+    (Indigo 900 -> Blue 600 -> Sky 400).
+-   Glow overlay: radial lembut warna biru muda di sekitar 20% dari kiri,
+    25% dari atas, memudar ke transparan.
+-   Tersedia untuk latar panel besar/hero lain di luar halaman login (mis.
+    banner promosi atau section marketing internal) kalau dibutuhkan.
+
+**Pengecualian: panel kiri halaman login memakai Gradient Primary**, persis
+sama dengan tombol primary di panel kanannya (lihat §6.1) -- bukan Gradient
+Hero di atas. Ini supaya satu halaman yang sama (banner + tombol "Masuk")
+terlihat sebagai satu skema warna yang konsisten, bukan dua gradient biru
+yang mirip tapi berbeda. Gradient Primary di konteks ini tetap dipakai
+sebagai latar satu panel penuh (pengecualian dari batasan "bukan dipakai
+pada seluruh card/background" di atas, berlaku khusus untuk kasus ini).
+
+Contoh CSS konseptual:
+
+``` css
+.gradient-hero {
+  background-image:
+    radial-gradient(120% 120% at 20% 25%, rgba(191, 219, 254, 0.55) 0%, rgba(191, 219, 254, 0) 45%),
+    linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #38BDF8 100%);
 }
 ```
 
@@ -236,18 +338,29 @@ scroll atau tampilan alternatif yang sesuai.
 ### 5.3 Form
 
 -   Label berada di atas input.
--   Input memiliki border netral dan fokus berwarna secondary.
+-   Input memiliki border netral dan fokus berwarna secondary. Input
+    individual **tidak** memakai glow shadow (lihat §2 "Prinsip
+    Penggunaan Glow") -- cukup border/ring fokus.
 -   Validasi error ditampilkan dekat field terkait.
 -   Tombol simpan menjadi primary action.
 -   Tombol batal menjadi secondary action.
 -   Field wajib diberi penanda yang jelas.
+-   Form container (wrapper card yang membungkus field-field) memakai
+    tingkat shadow "Card/Form" di §2, bukan shadow tombol.
 
 ### 5.4 Button
 
--   Primary: biru dengan teks putih dan glow halus saat hover.
--   Secondary: putih dengan border slate.
--   Danger: merah untuk tindakan destruktif.
--   Disabled: warna netral dengan kontras yang tetap memadai.
+-   Primary: biru dengan teks putih, memakai tingkat shadow "Button"
+    (paling kuat) di §2 -- `shadow-glow-sm` diam, `shadow-glow-md` saat
+    hover/fokus.
+-   Secondary: putih dengan border slate, diam tanpa glow (tingkat
+    "Card/Form"), tapi hover/fokus tetap naik ke `shadow-glow-sm`
+    supaya terasa satu keluarga interaksi dengan primary.
+-   Danger: merah untuk tindakan destruktif, memakai rumus shadow yang
+    sama (blur besar, spread kecil/none, opacity 15--25%) tapi dengan
+    warna merah `#DC2626`, bukan biru.
+-   Disabled: warna netral dengan kontras yang tetap memadai, tanpa
+    glow shadow.
 -   Gunakan label tindakan yang jelas, misalnya Simpan, Tambah Menu,
     atau Catat Penerimaan.
 
@@ -263,13 +376,42 @@ Jangan hanya mengandalkan warna; sertakan teks status.
 
 ### 6.1 Login
 
--   Layout minimalis dengan form login yang jelas.
--   Background putih atau soft white.
--   Aksen glow biru-violet yang lembut pada elemen dekoratif.
--   Logo dan nama sistem.
--   Input email/username dan password.
--   Tombol login primary.
--   Hindari dekorasi berlebihan.
+Layout split-panel di dalam satu "mega card" mengambang, bukan form polos
+di tengah layar kosong:
+
+-   Latar halaman (di luar card) memakai warna `page` (soft white, bukan
+    gelap) supaya card terlihat mengambang lewat kontras + shadow, tetap
+    konsisten dengan palet yang ada -- bukan warna baru.
+-   Satu card besar `rounded-2xl`/`rounded-[28px]` (radius lebih besar dari
+    radius card standar §8, pengecualian yang disengaja untuk kesan hero)
+    dengan shadow lembut (`shadow-2xl` bertint `ink/10`), membungkus dua
+    panel jadi satu kesatuan visual.
+-   Panel kiri (disembunyikan di mobile, lihat §9): latar **Gradient
+    Primary** bergerak halus (`animate-aurora`, background-position
+    bergeser pelan -- dihormati `prefers-reduced-motion` lewat override CSS
+    global), berisi logo + nama sistem, badge kecil, judul + tagline ajakan
+    masuk ke sistem (bukan alur bertahap/step indicator), lalu **cuplikan
+    nyata komponen `x-stat-card` dashboard** (bukan tiga ikon dekoratif
+    generik) yang mengambang pelan -- supaya panel terasa seperti produk
+    sungguhan, bukan template AI generik -- dan satu baris teks kecil
+    daftar modul, serta orb blur mengambang halus.
+-   Panel kanan: latar putih (`bg-surface`), judul "Masuk ke Akun Anda",
+    input email dan kata sandi saja (tanpa nomor HP/nama lengkap/username
+    terpisah -- itu bukan field login, lihat ALUR_PROSES §2), checkbox
+    "Ingat saya", link lupa kata sandi (underline draw-in saat hover), dan
+    satu tombol primary bergradasi **Gradient Primary yang sama persis**
+    dengan panel kiri supaya satu halaman terasa satu skema warna --
+    tombol ini juga naik tipis + shine sweep saat hover dan menyusut
+    sedikit saat ditekan (micro-interaction, pola ini boleh dipakai ulang
+    untuk tombol primary di halaman lain). Tidak ada tombol "Sign up with
+    Google" atau sejenisnya -- tidak ada di PRD.
+-   Ikon di dalam input email/kata sandi berubah warna ke `brand` saat
+    field fokus (`group-focus-within`); ikon toggle tampilkan/sembunyikan
+    kata sandi bertransisi scale+fade (bukan langsung berganti).
+-   Seluruh mega card beserta isinya masuk dengan animasi scale+fade sekali
+    saat halaman dimuat (`data-card-reveal`), baru disusul reveal
+    staggered konten panel kiri dan fade-slide form kanan.
+-   Hindari dekorasi berlebihan di luar pola di atas.
 
 ### 6.2 Dashboard Owner / Manager
 

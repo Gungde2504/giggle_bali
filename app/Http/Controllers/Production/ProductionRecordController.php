@@ -18,8 +18,10 @@ class ProductionRecordController extends Controller
     public function index(): View
     {
         $records = ProductionRecord::with(['product', 'productionPlan'])->latest('produced_at')->paginate(15);
+        $products = Product::active()->orderBy('name')->get();
+        $plans = ProductionPlan::with('product')->latest('planned_date')->get();
 
-        return view('production.records.index', compact('records'));
+        return view('production.records.index', compact('records', 'products', 'plans'));
     }
 
     public function create(): View

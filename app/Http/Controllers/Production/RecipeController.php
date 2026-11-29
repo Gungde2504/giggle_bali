@@ -25,7 +25,9 @@ class RecipeController extends Controller
             ->orderBy('name')
             ->paginate(15);
 
-        return view('production.recipes.index', compact('products'));
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+
+        return view('production.recipes.index', compact('products', 'ingredients'));
     }
 
     public function create(Product $product): View

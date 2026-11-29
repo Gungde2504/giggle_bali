@@ -8,6 +8,7 @@ services:
     working_dir: /var/www/html
     volumes:
       - .:/var/www/html
+      - giggle_bali_vendor:/var/www/html/vendor
     ports:
       - "8010:8000"
     environment:
@@ -36,6 +37,7 @@ services:
 
 volumes:
   giggle_bali_mysql_data:
+  giggle_bali_vendor:
 
 networks:
   giggle_bali:

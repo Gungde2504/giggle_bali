@@ -22,8 +22,9 @@ class UserManagementController extends Controller
         $this->authorize('viewAny', User::class);
 
         $users = User::orderBy('name')->paginate(15);
+        $roles = Role::cases();
 
-        return view('owner.users.index', compact('users'));
+        return view('owner.users.index', compact('users', 'roles'));
     }
 
     public function create(): View

@@ -4,8 +4,12 @@ use App\Enums\Role;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// Giggle Bali adalah tool internal (bukan produk publik) - tidak perlu
+// landing page marketing terpisah di "/". Arahkan ke dashboard kalau sudah
+// login, atau ke halaman login kalau belum - jangan tampilkan scaffold
+// Laravel bawaan (welcome.blade.php).
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
 });
 
 // Titik landing generik pasca-login (dipakai oleh alur Breeze bawaan di

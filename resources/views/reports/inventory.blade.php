@@ -1,8 +1,8 @@
 <x-app-layout title="Laporan Persediaan" description="Peringatan stok rendah, bahan mendekati kedaluwarsa, dan pergerakan stok dalam periode terpilih.">
     <div class="space-y-6">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <x-stat-card label="Bahan Stok Rendah" :value="$lowStock->count() . ' item'" icon="exclamation-triangle" accent="warning" />
-            <x-stat-card label="Bahan Akan Kedaluwarsa (7 hari)" :value="$expiring->count() . ' item'" icon="cube" accent="danger" />
+            <x-stat-card label="Bahan Stok Rendah" :count-to="$lowStock->count()" suffix=" item" icon="exclamation-triangle" accent="warning" />
+            <x-stat-card label="Bahan Akan Kedaluwarsa (7 hari)" :count-to="$expiring->count()" suffix=" item" icon="cube" accent="danger" />
         </div>
 
         <div>
@@ -40,19 +40,7 @@
             </x-data-table>
         </div>
 
-        <form method="GET" class="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card">
-            <div>
-                <x-input-label for="from" value="Dari Tanggal" />
-                <x-text-input id="from" type="date" name="from" :value="$from->format('Y-m-d')" class="mt-1" />
-                <x-input-error :messages="$errors->get('from')" class="mt-1" />
-            </div>
-            <div>
-                <x-input-label for="to" value="Sampai Tanggal" />
-                <x-text-input id="to" type="date" name="to" :value="$to->format('Y-m-d')" class="mt-1" />
-                <x-input-error :messages="$errors->get('to')" class="mt-1" />
-            </div>
-            <x-primary-button type="submit">Terapkan</x-primary-button>
-        </form>
+        <x-date-range-filter :from="$from" :to="$to" />
 
         <div>
             <h2 class="mb-3 text-sm font-semibold text-ink">Pergerakan Stok</h2>

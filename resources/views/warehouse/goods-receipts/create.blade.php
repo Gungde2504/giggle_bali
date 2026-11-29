@@ -57,7 +57,7 @@
 
                     <div class="flex items-center justify-end gap-2 border-t border-line pt-4">
                         <a href="{{ route('warehouse.purchase-orders.show', $purchaseOrder) }}">
-                            <x-secondary-button type="button">Batal</x-secondary-button>
+                            <x-secondary-button type="button"><x-icon name="x-mark" class="h-4 w-4" />Batal</x-secondary-button>
                         </a>
                         <x-primary-button>Catat Penerimaan</x-primary-button>
                     </div>

@@ -15,10 +15,55 @@
         content: '';
         @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent animate-shimmer;
     }
+
+    /* Dipakai pada input yang punya ikon kiri/kanan (mis. email, password di
+       halaman login) - override eksplisit supaya tidak tertimpa px-3 bawaan
+       komponen x-text-input, berapa pun urutan utility Tailwind digenerate. */
+    .has-icon-left {
+        padding-left: 2.5rem !important;
+    }
+
+    .has-icon-right {
+        padding-right: 2.5rem !important;
+    }
 }
 
 [x-cloak] {
     display: none !important;
+}
+
+/* Scrollbar modern tipis (bukan scrollbar OS besar dengan tombol panah) -
+   berlaku di seluruh halaman (sidebar, konten utama, dropdown, dsb.) supaya
+   konsisten tanpa perlu diulang per komponen. */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.line') transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: theme('colors.line');
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.subtle');
+}
+
+*::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
 }
 
 /* DESIGN_GUIDELINE §2 "Prinsip Gradient Primary & Animasi": animasi

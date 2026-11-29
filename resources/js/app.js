@@ -145,9 +145,109 @@ document.addEventListener('submit', (event) => {
     form.querySelectorAll('button[type="submit"]').forEach((button) => {
         button.disabled = true;
         button.dataset.loadingLabel ??= button.innerHTML;
-        button.innerHTML = 'Memproses...';
+        // Ganti isi tombol dengan spinner + label terpusat (bukan teks polos) -
+        // supaya tombol gradient/icon-chip (Simpan, Hapus, Keluar, dst.) tidak
+        // kehilangan bentuk & warnanya saat diganti isinya, cukup isinya yang
+        // berubah jadi "memuat". currentColor otomatis ikut warna teks tombol
+        // aslinya (putih di tombol gradient, merah di tombol danger-text, dst.)
+        button.innerHTML = '<span class="inline-flex w-full items-center justify-center gap-2"><svg class="h-4 w-4 shrink-0 motion-safe:animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>Memproses...</span>';
     });
 });
+
+// Kalender kustom untuk filter tanggal (pengganti kalender native OS/browser
+// yang tidak bisa diatur gayanya) - murni vanilla JS lewat Alpine.data, bukan
+// library date-picker eksternal. Dipakai oleh components/date-picker.blade.php.
+const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const WEEKDAY_NAMES_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+function toDateStr(year, month, day) {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+Alpine.data('datePicker', (initialValue) => ({
+    open: false,
+    dropUp: false,
+    selected: initialValue || null,
+    viewYear: initialValue ? parseInt(initialValue.slice(0, 4), 10) : new Date().getFullYear(),
+    viewMonth: initialValue ? parseInt(initialValue.slice(5, 7), 10) - 1 : new Date().getMonth(),
+    weekDays: WEEKDAY_NAMES_ID,
+
+    get monthLabel() {
+        return `${MONTH_NAMES_ID[this.viewMonth]} ${this.viewYear}`;
+    },
+
+    get days() {
+        const firstWeekday = new Date(this.viewYear, this.viewMonth, 1).getDay();
+        const daysInMonth = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
+        const daysInPrevMonth = new Date(this.viewYear, this.viewMonth, 0).getDate();
+        const cells = [];
+
+        for (let i = firstWeekday - 1; i >= 0; i--) {
+            cells.push({ day: daysInPrevMonth - i, dateStr: null });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+            cells.push({ day: d, dateStr: toDateStr(this.viewYear, this.viewMonth, d) });
+        }
+        let nextDay = 1;
+        while (cells.length < 42) {
+            cells.push({ day: nextDay++, dateStr: null });
+        }
+
+        return cells;
+    },
+
+    prevMonth() {
+        this.viewMonth -= 1;
+        if (this.viewMonth < 0) {
+            this.viewMonth = 11;
+            this.viewYear -= 1;
+        }
+    },
+
+    nextMonth() {
+        this.viewMonth += 1;
+        if (this.viewMonth > 11) {
+            this.viewMonth = 0;
+            this.viewYear += 1;
+        }
+    },
+
+    select(dateStr) {
+        if (!dateStr) {
+            return;
+        }
+        this.selected = dateStr;
+        this.open = false;
+    },
+
+    clear() {
+        this.selected = null;
+    },
+
+    goToday() {
+        const today = new Date();
+        this.viewYear = today.getFullYear();
+        this.viewMonth = today.getMonth();
+        this.selected = toDateStr(today.getFullYear(), today.getMonth(), today.getDate());
+        this.open = false;
+    },
+
+    isToday(dateStr) {
+        if (!dateStr) {
+            return false;
+        }
+        const today = new Date();
+        return dateStr === toDateStr(today.getFullYear(), today.getMonth(), today.getDate());
+    },
+
+    formatSelected() {
+        if (!this.selected) {
+            return 'Pilih tanggal';
+        }
+        const [y, m, d] = this.selected.split('-').map(Number);
+        return `${d} ${MONTH_NAMES_ID[m - 1]} ${y}`;
+    },
+}));
 
 // Alpine dimulai paling akhir supaya semua helper global (count-up, chart,
 // dll.) di atas sudah terpasang sebelum x-init di halaman dievaluasi.

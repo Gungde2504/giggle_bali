@@ -1,22 +1,10 @@
 <x-app-layout title="Laporan Penjualan" description="Ringkasan penjualan, tren per hari, dan produk terlaris dalam periode terpilih.">
     <div class="space-y-6">
-        <form method="GET" class="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card">
-            <div>
-                <x-input-label for="from" value="Dari Tanggal" />
-                <x-text-input id="from" type="date" name="from" :value="$from->format('Y-m-d')" class="mt-1" />
-                <x-input-error :messages="$errors->get('from')" class="mt-1" />
-            </div>
-            <div>
-                <x-input-label for="to" value="Sampai Tanggal" />
-                <x-text-input id="to" type="date" name="to" :value="$to->format('Y-m-d')" class="mt-1" />
-                <x-input-error :messages="$errors->get('to')" class="mt-1" />
-            </div>
-            <x-primary-button type="submit">Terapkan</x-primary-button>
-        </form>
+        <x-date-range-filter :from="$from" :to="$to" />
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <x-stat-card label="Jumlah Transaksi" :value="$summary['transaction_count']" icon="receipt" accent="brand" />
-            <x-stat-card label="Total Pendapatan" value="Rp {{ number_format($summary['total_revenue'], 0, ',', '.') }}" icon="chart-bar" accent="accent" />
+            <x-stat-card label="Jumlah Transaksi" :count-to="$summary['transaction_count']" icon="receipt" accent="brand" />
+            <x-stat-card label="Total Pendapatan" :count-to="$summary['total_revenue']" prefix="Rp " icon="chart-bar" accent="brand" />
         </div>
 
         <div>

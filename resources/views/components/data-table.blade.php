@@ -19,11 +19,23 @@
                 <thead class="bg-page text-xs font-medium uppercase tracking-wide text-subtle">
                     <tr>
                         @foreach ($headers as $header)
-                            <th scope="col" class="whitespace-nowrap px-4 py-3">{{ $header }}</th>
+                            @php
+                                // Header boleh string biasa (rata kiri, default) atau array
+                                // ['label' => ..., 'align' => 'left'|'center'|'right'] untuk
+                                // kolom seperti "Aksi" yang isinya rata tengah/kanan.
+                                $headerLabel = is_array($header) ? ($header['label'] ?? '') : $header;
+                                $headerAlign = is_array($header) ? ($header['align'] ?? 'left') : 'left';
+                                $headerAlignClass = match ($headerAlign) {
+                                    'center' => 'text-center',
+                                    'right' => 'text-right',
+                                    default => 'text-left',
+                                };
+                            @endphp
+                            <th scope="col" class="whitespace-nowrap px-4 py-3 {{ $headerAlignClass }}">{{ $headerLabel }}</th>
                         @endforeach
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-line">
+                <tbody class="divide-y divide-line [&>tr]:transition-colors [&>tr]:duration-150 [&>tr:nth-child(even)]:bg-page/40 [&>tr:hover]:bg-brand/[0.05]">
                     {{ $slot }}
                 </tbody>
             </table>

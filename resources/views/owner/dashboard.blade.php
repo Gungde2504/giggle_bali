@@ -1,6 +1,8 @@
 @php
     $trendLabels = $salesTrend->pluck('label');
     $trendValues = $salesTrend->pluck('total_revenue');
+    $trendRevenues = $trendValues->all();
+    $trendTransactionCounts = $salesTrend->pluck('transaction_count')->all();
 @endphp
 
 <x-app-layout
@@ -10,6 +12,7 @@
     <div class="space-y-6">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <x-stat-card
+                data-stat-reveal
                 label="Total Penjualan Hari Ini"
                 icon="chart-bar"
                 accent="brand"
@@ -17,16 +20,20 @@
                 prefix="Rp "
                 :trend="$revenueChangePercent !== null ? abs($revenueChangePercent) . '% dari kemarin' : null"
                 :trend-direction="($revenueChangePercent ?? 0) < 0 ? 'down' : 'up'"
+                :sparkline="$trendRevenues"
             />
             <x-stat-card
+                data-stat-reveal
                 label="Jumlah Transaksi Hari Ini"
                 icon="receipt"
                 accent="brand"
                 :count-to="$todaySummary['transaction_count']"
                 :trend="$transactionDelta !== 0 ? abs($transactionDelta) . ' transaksi dari kemarin' : null"
                 :trend-direction="$transactionDelta < 0 ? 'down' : 'up'"
+                :sparkline="$trendTransactionCounts"
             />
             <x-stat-card
+                data-stat-reveal
                 label="Bahan Stok Rendah"
                 icon="exclamation-triangle"
                 accent="warning"
@@ -36,6 +43,7 @@
                 :trend-direction="$lowStockCount > 0 ? 'down' : 'up'"
             />
             <x-stat-card
+                data-stat-reveal
                 label="Waste Hari Ini"
                 icon="trash"
                 accent="danger"
@@ -95,10 +103,10 @@
                 empty-description="Produk terlaris akan muncul di sini setelah ada transaksi."
             >
                 @foreach ($topProducts as $item)
-                    <tr>
+                    <tr data-row-reveal>
                         <td class="whitespace-nowrap px-4 py-3 font-medium text-ink">{{ $item->product->name ?? '-' }}</td>
-                        <td class="whitespace-nowrap px-4 py-3 text-subtle">{{ number_format($item->total_quantity, 0, ',', '.') }}</td>
-                        <td class="whitespace-nowrap px-4 py-3 text-ink">Rp {{ number_format($item->total_revenue, 0, ',', '.') }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 tabular-nums text-subtle">{{ number_format($item->total_quantity, 0, ',', '.') }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 tabular-nums text-ink">Rp {{ number_format($item->total_revenue, 0, ',', '.') }}</td>
                     </tr>
                 @endforeach
             </x-data-table>
@@ -115,11 +123,11 @@
                 empty-title="Tidak ada bahan dengan stok rendah"
             >
                 @foreach ($lowStockIngredients->take(5) as $ingredient)
-                    <tr>
+                    <tr data-row-reveal>
                         <td class="whitespace-nowrap px-4 py-3 font-medium text-ink">{{ $ingredient->name }}</td>
                         <td class="whitespace-nowrap px-4 py-3 text-subtle">{{ $ingredient->category->name ?? '-' }}</td>
-                        <td class="whitespace-nowrap px-4 py-3 text-danger">{{ number_format($ingredient->current_stock, 3, ',', '.') }} {{ $ingredient->unit->symbol ?? '' }}</td>
-                        <td class="whitespace-nowrap px-4 py-3 text-subtle">{{ number_format($ingredient->minimum_stock, 3, ',', '.') }} {{ $ingredient->unit->symbol ?? '' }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 tabular-nums text-danger">{{ number_format($ingredient->current_stock, 3, ',', '.') }} {{ $ingredient->unit->symbol ?? '' }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 tabular-nums text-subtle">{{ number_format($ingredient->minimum_stock, 3, ',', '.') }} {{ $ingredient->unit->symbol ?? '' }}</td>
                     </tr>
                 @endforeach
             </x-data-table>

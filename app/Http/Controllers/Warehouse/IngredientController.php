@@ -24,7 +24,10 @@ class IngredientController extends Controller
             ->orderBy('name')
             ->paginate(15);
 
-        return view('warehouse.ingredients.index', compact('ingredients'));
+        $categories = Category::where('type', 'ingredient')->orderBy('name')->get();
+        $units = Unit::orderBy('name')->get();
+
+        return view('warehouse.ingredients.index', compact('ingredients', 'categories', 'units'));
     }
 
     public function create(): View

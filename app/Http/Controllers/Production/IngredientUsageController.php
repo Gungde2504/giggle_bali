@@ -23,8 +23,10 @@ class IngredientUsageController extends Controller
     public function index(): View
     {
         $usages = IngredientUsage::with(['ingredient', 'productionRecord'])->latest('used_at')->paginate(15);
+        $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
+        $productionRecords = ProductionRecord::with('product')->latest('produced_at')->get();
 
-        return view('production.ingredient-usages.index', compact('usages'));
+        return view('production.ingredient-usages.index', compact('usages', 'ingredients', 'productionRecords'));
     }
 
     public function create(): View

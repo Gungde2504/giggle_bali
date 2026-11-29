@@ -18,8 +18,9 @@ class ProductionPlanController extends Controller
     public function index(): View
     {
         $plans = ProductionPlan::with('product')->latest('planned_date')->paginate(15);
+        $products = Product::active()->orderBy('name')->get();
 
-        return view('production.plans.index', compact('plans'));
+        return view('production.plans.index', compact('plans', 'products'));
     }
 
     public function create(): View
