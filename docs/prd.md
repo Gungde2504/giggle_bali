@@ -87,8 +87,9 @@ bahan terbuang agar informasi persediaan lebih terkontrol.
 
 ## 5. Pengguna dan Role
 
-Sistem tidak menggunakan role Super Admin. Pengelolaan pengguna dan
-kewenangan sistem dibagi berdasarkan tanggung jawab operasional.
+Sistem tidak menggunakan role Super Admin maupun role Admin/Kasir
+terpisah. Pengelolaan pengguna dan kewenangan sistem dibagi menjadi tiga
+role operasional: Owner/Manager, Staff Produksi, dan Staff Gudang.
 
 ### 5.1 Owner / Manager
 
@@ -98,25 +99,18 @@ mendekati batas minimum. - Melihat laporan produksi, pemakaian bahan,
 dan waste. - Melihat laporan pembelian dan pemasok. - Melakukan
 persetujuan transaksi atau penyesuaian tertentu apabila kebijakan
 operasional membutuhkannya. - Mengelola akun pengguna jika kewenangan
-tersebut diberikan.
+tersebut diberikan. - Mengelola data menu, kategori, dan harga. -
+Melihat data transaksi yang masuk dari simulasi POS, termasuk detail dan
+riwayat transaksi, serta memantau ringkasan penjualan.
 
-### 5.2 Admin / Kasir
-
-Tanggung jawab: - Mengelola data menu, kategori, dan harga sesuai
-kewenangan. - Melihat data transaksi yang masuk dari simulasi POS. -
-Melihat detail dan riwayat transaksi. - Memantau ringkasan penjualan. -
-Mengelola data transaksi manual jika fitur tersebut diaktifkan dan
-disetujui.
-
-### 5.3 Staff Produksi
+### 5.2 Staff Produksi
 
 Tanggung jawab: - Melihat daftar menu dan resep. - Mengelola resep/BOM
 sesuai hak akses. - Melihat estimasi kebutuhan bahan berdasarkan
-transaksi. - Membuat dan memperbarui rencana produksi. - Mencatat hasil
-produksi. - Mencatat pemakaian bahan aktual. - Mencatat bahan rusak atau
-terbuang (waste).
+transaksi. - Mencatat hasil produksi. - Mencatat pemakaian bahan aktual.
+- Mencatat bahan rusak atau terbuang (waste).
 
-### 5.4 Staff Gudang
+### 5.3 Staff Gudang
 
 Tanggung jawab: - Mengelola data bahan baku, kategori, dan satuan. -
 Mengelola data pemasok. - Membuat dan memproses pembelian bahan. -
@@ -125,8 +119,7 @@ Melakukan stok opname dan mengajukan atau mencatat penyesuaian. -
 Memantau stok minimum dan tanggal kedaluwarsa.
 
 > Catatan: satu orang dapat memiliki lebih dari satu tanggung jawab jika
-> kondisi operasional Giggle Bali mengharuskannya. Matriks hak akses
-> final perlu divalidasi dengan pihak terkait.
+> kondisi operasional Giggle Bali mengharuskannya.
 
 ## 6. Teknologi yang Digunakan
 
@@ -186,12 +179,14 @@ Prioritas: **Must** = kebutuhan utama, **Should** = disarankan,
   -----------------------------------------------------------------------
   ID                      Kebutuhan               Prioritas
   ----------------------- ----------------------- -----------------------
-  FR-05                   Admin dapat menambah,   Must
-                          melihat, mengubah, dan  
+  FR-05                   Owner/Manager dapat     Must
+                          menambah, melihat,      
+                          mengubah, dan           
                           menonaktifkan menu.     
 
-  FR-06                   Admin dapat mengelola   Must
-                          kategori menu.          
+  FR-06                   Owner/Manager dapat     Must
+                          mengelola kategori      
+                          menu.                   
 
   FR-07                   Sistem menyimpan nama,  Must
                           harga, kategori, dan    
@@ -235,9 +230,9 @@ Prioritas: **Must** = kebutuhan utama, **Should** = disarankan,
                           kuantitas, harga,       
                           subtotal, dan total.    
 
-  FR-14                   Admin dapat melihat     Must
-                          daftar dan detail       
-                          transaksi dummy.        
+  FR-14                   Owner/Manager dapat     Must
+                          melihat daftar dan      
+                          detail transaksi dummy. 
 
   FR-15                   Sistem mencatat waktu   Should
                           proses, status, dan     
@@ -270,9 +265,10 @@ Prioritas: **Must** = kebutuhan utama, **Should** = disarankan,
                           produk terjual dan      
                           resep aktif.            
 
-  FR-20                   Staff Produksi dapat    Should
-                          membuat rencana         
-                          produksi.               
+  FR-20                   Dihapus - rencana       -
+                          produksi formal di luar 
+                          scope coffee shop       
+                          (keputusan final).      
 
   FR-21                   Staff Produksi dapat    Must
                           mencatat jumlah hasil   
@@ -420,6 +416,11 @@ Prioritas: **Must** = kebutuhan utama, **Should** = disarankan,
     laporan historis tetap dapat dijelaskan.
 12. Konversi satuan harus didefinisikan secara eksplisit; sistem tidak
     boleh menganggap semua satuan dapat dikonversi langsung.
+13. Pengurangan stok **bukan** otomatis dari estimasi resep dikalikan
+    penjualan. Stok bahan baku dikurangi hanya saat pemakaian aktual
+    dicatat (pencatatan hasil produksi/pemakaian bahan atau waste).
+    Estimasi dari transaksi (butir 6-7) dan pencatatan produksi hanya
+    bersifat referensi dan tidak memotong stok secara langsung.
 
 ## 9. Kebutuhan Nonfungsional
 
@@ -453,7 +454,6 @@ desain database:
 -   recipe_items
 -   transactions
 -   transaction_items
--   production_plans
 -   production_records
 -   ingredient_usages
 -   waste_records

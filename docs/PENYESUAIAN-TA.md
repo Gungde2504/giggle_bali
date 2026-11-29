@@ -176,21 +176,31 @@ representasi konkret di sistem, bukan cuma klaim.
 untuk validasi" dan belum mengikuti keputusan final di `CLAUDE.md`.
 Supaya tidak membingungkan kalau dosen penguji buka repo:
 
-- [ ] `docs/prd.md` §5: hapus bagian "5.2 Admin / Kasir", pindahkan tanggung
+- [x] `docs/prd.md` §5: hapus bagian "5.2 Admin / Kasir", pindahkan tanggung
   jawabnya ke "5.1 Owner / Manager". Perbarui §5.3 Staff Produksi: hapus
   poin "Membuat dan memperbarui rencana produksi".
-- [ ] `docs/prd.md` §7.4 (FR-20): hapus baris "Staff Produksi dapat membuat
+  (Seksi direnumber jadi 5.1 Owner/Manager, 5.2 Staff Produksi, 5.3 Staff
+  Gudang. FR-05, FR-06, FR-14 juga diperbarui dari "Admin" ke
+  "Owner/Manager" agar konsisten dengan §5 — tidak didaftar eksplisit di
+  checklist ini tapi diperlukan supaya tidak ada rujukan ke role yang
+  sudah dihapus.)
+- [x] `docs/prd.md` §7.4 (FR-20): hapus baris "Staff Produksi dapat membuat
   rencana produksi" dari tabel kebutuhan fungsional, atau tandai "Dihapus -
   di luar scope coffee shop (keputusan final)".
-- [ ] `docs/prd.md` §8: tambahkan butir baru yang menegaskan bahwa
+- [x] `docs/prd.md` §8: tambahkan butir baru yang menegaskan bahwa
   pengurangan stok **bukan** otomatis dari resep×penjualan, melainkan dari
   pencatatan pemakaian aktual — sinkron dengan `CLAUDE.md` poin 2.
-- [ ] `docs/alur-proses.md` §2, §4, §13: hapus semua referensi "Admin/Kasir"
+  (Jadi butir 13. Juga dihapus `production_plans` dari daftar entitas §10
+  karena tabelnya sudah di-drop di Bagian 2.)
+- [x] `docs/alur-proses.md` §2, §4, §13: hapus semua referensi "Admin/Kasir"
   dan pindahkan ke "Owner/Manager".
-- [ ] `docs/alur-proses.md` §7 "Alur Perencanaan dan Pencatatan Produksi":
+  (Subbagian "Admin/Kasir" di §13 digabung ke subbagian Owner/Manager.)
+- [x] `docs/alur-proses.md` §7 "Alur Perencanaan dan Pencatatan Produksi":
   ganti judul jadi "Alur Pencatatan Produksi" dan hapus langkah 3
   ("Staff membuat rencana produksi jika diperlukan").
-- [ ] Update `CLAUDE.md` bagian "Status Saat Ini" setelah semua perubahan di
+  (Langkah-langkah lain direnumber; diagram §15 juga diperbarui dari
+  "Perencanaan Produksi" ke "Pencatatan Produksi" agar konsisten.)
+- [x] Update `CLAUDE.md` bagian "Status Saat Ini" setelah semua perubahan di
   atas selesai dikerjakan, supaya sesi berikutnya tidak bingung dengan
   status yang sudah usang.
 

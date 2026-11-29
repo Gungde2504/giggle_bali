@@ -44,9 +44,48 @@ daftar awal (file test tambahan, cara verifikasi migration).
 
 **Belum dikerjakan** (menunggu instruksi lanjutan):
 
-- Bagian 5 (selaraskan `docs/prd.md` & `docs/alur-proses.md`) — bisa dikerjakan
-  kapan saja, tidak ada keputusan baru.
 - Bagian 3 (kolom `is_semi_finished` di `products`) dan Bagian 4 (laporan
   rekonsiliasi estimasi vs aktual) — menurut `PENYESUAIAN-TA.md` §6, perlu
   didiskusikan dulu dengan dosen pembimbing sebelum dikerjakan (penambahan
   scope, bukan sekadar beres-beres).
+
+---
+
+## 2026-11-30 — Bagian 5
+
+Selaraskan `docs/prd.md` dan `docs/alur-proses.md` dengan keputusan final
+di `CLAUDE.md` (3 role, tanpa Rencana Produksi formal). Tidak ada perubahan
+kode, hanya dokumentasi.
+
+- `docs/prd.md` §5: dihapus "5.2 Admin/Kasir", tanggung jawabnya digabung ke
+  §5.1 Owner/Manager; seksi direnumber jadi 5.1 Owner/Manager, 5.2 Staff
+  Produksi (poin rencana produksi dihapus), 5.3 Staff Gudang.
+- `docs/prd.md` FR-05, FR-06, FR-14: wording "Admin" diganti "Owner/Manager"
+  agar konsisten dengan §5 (tidak eksplisit di checklist, tapi perlu supaya
+  tidak ada rujukan ke role yang sudah dihapus).
+- `docs/prd.md` §7.4 FR-20: ditandai "Dihapus - di luar scope coffee shop
+  (keputusan final)" alih-alih dihapus barisnya, supaya nomor FR lain tidak
+  bergeser.
+- `docs/prd.md` §8: tambah butir 13 — penegasan bahwa pengurangan stok bukan
+  otomatis dari estimasi resep×penjualan, melainkan dari pemakaian aktual.
+- `docs/prd.md` §10: `production_plans` dihapus dari daftar entitas (tabel
+  sudah di-drop di Bagian 2).
+- `docs/alur-proses.md` §2, §4, §13: referensi "Admin/Kasir" dihapus/diganti
+  "Owner/Manager"; subbagian Admin/Kasir di §13 digabung ke Owner/Manager.
+- `docs/alur-proses.md` §7: judul diganti "Alur Pencatatan Produksi", langkah
+  "Staff membuat rencana produksi" dihapus, langkah lain direnumber.
+- `docs/alur-proses.md` §15: diagram teks "Perencanaan Produksi" diganti
+  "Pencatatan Produksi" agar konsisten.
+- `CLAUDE.md` bagian "Status Saat Ini" diperbarui — sebelumnya masih bilang
+  "Tahap 3 selesai, Tahap 5 belum mulai" padahal riwayat commit menunjukkan
+  Tahap 5 (Frontend semua modul) sudah selesai dan Penyesuaian TA Bagian 1 &
+  2 sudah berjalan. Sekarang mencerminkan status aktual + ringkasan progres
+  Penyesuaian TA.
+
+**Checklist**: Bagian 5 di `docs/PENYESUAIAN-TA.md` sudah dicentang `[x]`
+lengkap dengan catatan penyimpangan kecil dari daftar awal.
+
+**Belum dikerjakan** (menunggu instruksi lanjutan):
+
+- Bagian 3 dan Bagian 4 — sama seperti catatan sesi sebelumnya, menunggu
+  diskusi dengan dosen pembimbing.

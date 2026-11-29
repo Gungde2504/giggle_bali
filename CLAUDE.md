@@ -43,14 +43,16 @@ Jangan mulai Tahap N+1 untuk suatu modul sebelum Tahap N modul itu selesai dan (
 
 ### Status Saat Ini
 
-**Tahap 3 (Backend per modul) SELESAI SEMUA.** Urutan modul FR-01-FR-44 semuanya sudah dikerjakan & teruji (lihat riwayat commit). Ringkasan akhir:
+**Tahap 3 (Backend) dan Tahap 5 (Frontend) SELESAI untuk semua modul.** Urutan modul FR-01-FR-44 semuanya sudah dikerjakan & teruji, lalu layout/komponen dasar + view per role (termasuk arah visual gradient & animasi, Dashboard Owner) sudah dibuat (lihat riwayat commit). Dashboard & Laporan (FR-38-FR-44): SalesReportService (FR-38-40), InventoryReportService (FR-41), ProductionReportService (FR-42), filter via ReportPeriodRequest (FR-43). FR-44 (ekspor laporan) TIDAK dikerjakan — prioritas Could, format belum ditentukan PRD. StockService LENGKAP (reduce/increase/adjust) sejak modul Pembelian.
 
-- Auth & Role, Master Menu, Resep/BOM, Master Bahan Baku, Simulasi Transaksi POS, Estimasi Kebutuhan Bahan, Produksi, Persediaan & Stok, Pembelian & Penerimaan: **selesai**, teruji.
-- Dashboard & Laporan (FR-38-FR-44): **selesai**, teruji (139 test total). SalesReportService (FR-38-40), InventoryReportService (FR-41, reuse Ingredient::lowStock()), ProductionReportService (FR-42). Filter periode via ReportPeriodRequest (FR-43, default bulan berjalan). Route di owner.php (role:owner) - laporan lintas-modul ini khusus Owner/Manager sesuai ALUR §13; role lain sudah punya view data mereka sendiri dari modul masing-masing. FR-44 (ekspor laporan) TIDAK dikerjakan - prioritas Could, format belum ditentukan PRD.
-- StockService LENGKAP (reduce/increase/adjust) sejak modul Pembelian.
-- Semua view/Blade masih DITUNDA di seluruh modul - murni backend (Controller/Service/Request/test) sesuai instruksi 'fokus backend dulu'.
+**Sedang berjalan: Penyesuaian TA (`docs/PENYESUAIAN-TA.md`)** — menyamakan kode dengan arah final laporan TA (persediaan sebagai inti sistem, 3 role, tanpa Rencana Produksi formal). Lihat `docs/SESSION-LOG.md` untuk detail progres per sesi.
 
-**Tahap berikutnya: Tahap 4 (Testing Backend lintas-modul) atau langsung Tahap 5 (Frontend)** - tanyakan ke user dulu yang mana, karena CLAUDE.md Bagian 8 menyebutkan scenario test lintas-modul (transaksi -> estimasi -> produksi -> stok berkurang satu kali saja) sebelum Frontend, tapi user mungkin ingin langsung ke Frontend karena testing per-modul sudah berjalan sepanjang Tahap 3.
+- **Bagian 1** (hapus role Admin/Kasir, tanggung jawabnya pindah ke Owner/Manager): **selesai**. `php artisan test` → 128 passed.
+- **Bagian 2** (hapus modul Rencana Produksi/`production_plans`): **selesai**. `php artisan test` → 124 passed.
+- **Bagian 5** (selaraskan `docs/prd.md` & `docs/alur-proses.md` dengan keputusan final): **selesai**.
+- **Bagian 3** (kolom `is_semi_finished` di `products`) dan **Bagian 4** (laporan rekonsiliasi estimasi vs aktual): **BELUM dikerjakan** — ini penambahan scope baru, menunggu diskusi dengan dosen pembimbing (lihat `docs/PENYESUAIAN-TA.md` §6) sebelum dikerjakan atau dicatat sebagai saran pengembangan lanjutan.
+
+Sistem sekarang pakai **3 role**: Owner/Manager, Staff Produksi, Staff Gudang. Role `admin_kasir` sudah dihapus total dari enum, seeder, route, controller, dan view.
 
 ## Konvensi Kode
 

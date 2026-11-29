@@ -23,7 +23,6 @@ aktual dari POS Giggle Bali.
 4.  Sistem membaca role pengguna.
 5.  Sistem mengarahkan pengguna ke dashboard sesuai role:
     -   Owner/Manager
-    -   Admin/Kasir
     -   Staff Produksi
     -   Staff Gudang
 6.  Pengguna hanya dapat membuka menu dan melakukan tindakan yang
@@ -67,10 +66,10 @@ dan persediaan dapat diuji dengan aliran data yang berulang.
 
 ## 4. Alur Pengelolaan Menu
 
-1.  Admin/Kasir membuka menu Master Menu.
+1.  Owner/Manager membuka menu Master Menu.
 2.  Sistem menampilkan daftar menu.
-3.  Admin memilih tambah, ubah, atau nonaktifkan menu.
-4.  Admin mengisi nama produk, kategori, harga, dan status.
+3.  Owner/Manager memilih tambah, ubah, atau nonaktifkan menu.
+4.  Owner/Manager mengisi nama produk, kategori, harga, dan status.
 5.  Sistem memvalidasi data.
 6.  Sistem menyimpan perubahan.
 7.  Produk aktif dapat digunakan pada generator transaksi dummy dan
@@ -112,19 +111,19 @@ penjualan dan resep. Nilai tersebut tidak otomatis sama dengan pemakaian
 aktual. Pemakaian aktual perlu dicatat melalui proses produksi atau
 pencatatan bahan keluar sesuai kebijakan operasional.
 
-## 7. Alur Perencanaan dan Pencatatan Produksi
+## 7. Alur Pencatatan Produksi
 
 1.  Staff Produksi membuka dashboard produksi.
-2.  Staff melihat produk terjual dan estimasi kebutuhan bahan.
-3.  Staff membuat rencana produksi jika diperlukan.
-4.  Staff menentukan produk dan jumlah yang akan diproduksi.
-5.  Sistem menampilkan kebutuhan bahan berdasarkan resep.
-6.  Staff melaksanakan proses produksi.
-7.  Staff mencatat hasil produksi.
-8.  Staff mencatat pemakaian bahan aktual.
-9.  Staff mencatat waste jika terdapat bahan terbuang atau produk gagal.
-10. Sistem menyimpan catatan produksi dan pergerakan bahan sesuai aturan
-    stok yang ditetapkan.
+2.  Staff melihat produk terjual dan estimasi kebutuhan bahan sebagai
+    referensi (bukan rencana produksi formal).
+3.  Staff menentukan produk dan jumlah yang akan diproduksi, lalu
+    melaksanakan proses produksi.
+4.  Staff mencatat hasil produksi.
+5.  Staff mencatat pemakaian bahan aktual.
+6.  Staff mencatat waste jika terdapat bahan terbuang atau produk gagal.
+7.  Sistem menyimpan catatan produksi dan pergerakan bahan sesuai aturan
+    stok yang ditetapkan (stok dikurangi saat pemakaian aktual/waste
+    dicatat, bukan saat estimasi dibuat).
 
 ## 8. Alur Pengelolaan Bahan Baku
 
@@ -202,18 +201,15 @@ berkurang dua kali.
 3.  Sistem menampilkan ringkasan penjualan, produk terlaris, status
     stok, kebutuhan bahan, produksi, dan waste sesuai data yang
     tersedia.
-4.  Owner/Manager membuka detail laporan bila diperlukan.
+4.  Owner/Manager membuka detail laporan, termasuk daftar dan detail
+    transaksi dummy, bila diperlukan.
 5.  Laporan dapat difilter dan diekspor jika fitur ekspor
     diimplementasikan.
 
-### Admin/Kasir
-
--   Melihat transaksi, detail transaksi, dan ringkasan penjualan.
-
 ### Staff Produksi
 
--   Melihat estimasi kebutuhan bahan, rencana produksi, hasil produksi,
-    pemakaian aktual, dan waste.
+-   Melihat estimasi kebutuhan bahan, hasil produksi, pemakaian aktual,
+    dan waste.
 
 ### Staff Gudang
 
@@ -257,7 +253,7 @@ Laravel Scheduler -> Generator Transaksi Dummy
                          +----------------+----------------+
                          |                                 |
                          v                                 v
-                  Perencanaan Produksi              Pemantauan Stok
+                  Pencatatan Produksi               Pemantauan Stok
                          |                                 |
                          v                                 v
                 Pemakaian Aktual / Waste          Pembelian / Penerimaan
