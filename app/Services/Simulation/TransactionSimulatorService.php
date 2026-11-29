@@ -54,7 +54,7 @@ class TransactionSimulatorService
                     $products->count()
                 );
 
-                $selectedProducts = $products->random($itemCount);
+                $selectedProducts = $this->weightedRandomPick($products, $itemCount);
 
                 $transaction = Transaction::create([
                     'transaction_code' => $code,
@@ -108,5 +108,40 @@ class TransactionSimulatorService
         } while (Transaction::where('transaction_code', $code)->exists());
 
         return $code;
+    }
+
+    /**
+     * Weighted random pick tanpa duplikat, berdasarkan popularity_weight.
+     * ALUR §3: supaya distribusi produk terjual mendekati pola nyata
+     * (observasi laporan Moka POS Giggle Bali), bukan seragam.
+     *
+     * @param \Illuminate\Support\Collection<int, Product> $products
+     * @return \Illuminate\Support\Collection<int, Product>
+     */
+    private function weightedRandomPick($products, int $count)
+    {
+        $pool = $products->all();
+        $picked = [];
+
+        for ($i = 0; $i < $count && count($pool) > 0; $i++) {
+            $totalWeight = array_sum(array_map(
+                fn ($p) => max(1, $p->popularity_weight),
+                $pool
+            ));
+            $rand = random_int(1, $totalWeight);
+            $cumulative = 0;
+
+            foreach ($pool as $index => $product) {
+                $cumulative += max(1, $product->popularity_weight);
+                if ($rand <= $cumulative) {
+                    $picked[] = $product;
+                    unset($pool[$index]);
+                    $pool = array_values($pool);
+                    break;
+                }
+            }
+        }
+
+        return collect($picked);
     }
 }

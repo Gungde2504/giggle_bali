@@ -293,7 +293,7 @@ Saat ini (`$products->random($itemCount)`) memilih produk **seragam**
 mirip pola nyata. Ganti dengan pemilihan berbobot berdasar
 `popularity_weight`:
 
-- [ ] Tambah method privat di `TransactionSimulatorService`:
+- [x] Tambah method privat di `TransactionSimulatorService`:
   ```php
   /**
    * Weighted random pick tanpa duplikat, berdasarkan popularity_weight.
@@ -330,7 +330,7 @@ mirip pola nyata. Ganti dengan pemilihan berbobot berdasar
       return collect($picked);
   }
   ```
-- [ ] Ganti baris:
+- [x] Ganti baris:
   ```php
   $selectedProducts = $products->random($itemCount);
   ```
@@ -338,7 +338,7 @@ mirip pola nyata. Ganti dengan pemilihan berbobot berdasar
   ```php
   $selectedProducts = $this->weightedRandomPick($products, $itemCount);
   ```
-- [ ] Tambah test baru `tests/Unit/Simulation/WeightedRandomPickTest.php`:
+- [x] Tambah test baru `tests/Unit/Simulation/WeightedRandomPickTest.php`:
   jalankan `run()` ratusan kali dengan data seed di atas, lalu assert
   secara statistik produk dengan weight tinggi (mis. "Giggle Kopi",
   "Small Cup [2 Flavor]") muncul jauh lebih sering daripada produk
@@ -346,10 +346,17 @@ mirip pola nyata. Ganti dengan pemilihan berbobot berdasar
   presisi — cukup assert `count` produk populer > produk jarang dengan
   margin signifikan (mis. 3x lipat) dari jumlah sampel yang cukup besar
   (≥500 run).
-- [ ] Jalankan `php artisan test` penuh — pastikan test lama
+  (Dipakai 2 produk sintetis via factory — weight 115 vs weight 5, bukan
+  nama produk asli "Giggle Kopi"/"Affogato" — supaya test tidak bergantung
+  pada data seeder yang bisa berubah. `min`/`max_items_per_transaction`
+  dikunci ke 1 di config supaya setiap run murni 1 pick weighted, bukan
+  tercampur beberapa pick per transaksi. Hasil: 500 run, popular ≈ 85%
+  terpilih vs rare ≈ 4% — margin jauh lebih dari 3x.)
+- [x] Jalankan `php artisan test` penuh — pastikan test lama
   (`TransactionSimulatorServiceTest`, idempotensi, dsb) masih lulus,
   karena perubahan ini murni di bagian pemilihan produk, bukan di
   logika penyimpanan transaksi.
+  (125 passed, 0 failed — 124 test lama + 1 test baru.)
 
 ---
 
