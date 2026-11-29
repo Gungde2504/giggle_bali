@@ -1,6 +1,6 @@
 <x-app-layout title="Detail Transaksi" :description="$transaction->transaction_code">
     <div class="mx-auto max-w-2xl space-y-4">
-        <a href="{{ route('admin.transactions.index') }}" class="focus-ring group inline-flex items-center gap-1 rounded text-sm font-medium text-subtle transition-colors hover:text-admin">
+        <a href="{{ route('owner.transactions.index') }}" class="focus-ring group inline-flex items-center gap-1 rounded text-sm font-medium text-subtle transition-colors hover:text-brand">
             <x-icon name="chevron-down" class="h-4 w-4 rotate-90 transition-transform duration-150 group-hover:-translate-x-0.5" />
             Kembali ke daftar transaksi
         </a>

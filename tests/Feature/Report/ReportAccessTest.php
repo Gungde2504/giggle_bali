@@ -29,7 +29,7 @@ class ReportAccessTest extends TestCase
     public static function reportAndRoleCombinationProvider(): array
     {
         $routes = ['owner.reports.sales', 'owner.reports.inventory', 'owner.reports.production'];
-        $roles = [Role::AdminKasir, Role::StaffProduksi, Role::StaffGudang];
+        $roles = [Role::StaffProduksi, Role::StaffGudang];
 
         $combinations = [];
         foreach ($routes as $routeName) {

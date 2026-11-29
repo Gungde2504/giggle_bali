@@ -60,7 +60,7 @@ class IngredientUsageManagementTest extends TestCase
 
     public function test_non_production_role_is_forbidden(): void
     {
-        $user = User::factory()->role(Role::AdminKasir)->create();
+        $user = User::factory()->role(Role::StaffGudang)->create();
         $unit = Unit::create(['name' => 'Gram', 'symbol' => 'g']);
         $ingredient = Ingredient::factory()->create(['unit_id' => $unit->id]);
 

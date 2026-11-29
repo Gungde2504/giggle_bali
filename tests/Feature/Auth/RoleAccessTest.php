@@ -46,7 +46,6 @@ class RoleAccessTest extends TestCase
     public static function nonOwnerRoleProvider(): array
     {
         return [
-            'admin_kasir' => [Role::AdminKasir],
             'staff_produksi' => [Role::StaffProduksi],
             'staff_gudang' => [Role::StaffGudang],
         ];

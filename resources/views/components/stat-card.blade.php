@@ -13,10 +13,6 @@
 ])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau (gradient-admin), role lain tetap brand
-    // biru-ungu - satu komponen bersama, warna menyesuaikan siapa yang login.
-    $isAdminRole = auth()->user()?->role === \App\Enums\Role::AdminKasir;
-
     // Icon chip gradient primary dipakai untuk accent brand/accent (aksen utama);
     // status semantik (success/warning/danger) tetap warna solid, bukan gradient
     // (DESIGN_GUIDELINE §2 "Prinsip Gradient Primary & Animasi").
@@ -24,7 +20,7 @@
         'success' => 'bg-success/10 text-success',
         'warning' => 'bg-warning/10 text-warning',
         'danger' => 'bg-danger/10 text-danger',
-        default => $isAdminRole ? 'bg-gradient-admin text-white shadow-glow-admin-sm' : 'bg-gradient-primary text-white shadow-glow-sm',
+        default => 'bg-gradient-primary text-white shadow-glow-sm',
     };
 
     // Wash gradient halus di latar card, warnanya mengikuti accent yang sama
@@ -33,14 +29,14 @@
         'success' => 'from-success/[0.06]',
         'warning' => 'from-warning/[0.06]',
         'danger' => 'from-danger/[0.06]',
-        default => $isAdminRole ? 'from-admin/[0.06]' : 'from-brand/[0.06]',
+        default => 'from-brand/[0.06]',
     };
 
     $sparklineColor = match ($accent) {
         'success' => '#16A34A',
         'warning' => '#D97706',
         'danger' => '#DC2626',
-        default => $isAdminRole ? '#059669' : '#6366F1',
+        default => '#6366F1',
     };
 
     $trendClasses = $trendDirection === 'down'

@@ -9,7 +9,7 @@ class StoreMenuRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Otorisasi sudah ditangani middleware role:admin_kasir di routes/admin.php.
+        // Otorisasi sudah ditangani middleware role:owner di routes/owner.php.
         return true;
     }
 

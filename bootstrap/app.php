@@ -14,7 +14,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         then: function (): void {
             Route::middleware('web')->group(__DIR__.'/../routes/owner.php');
-            Route::middleware('web')->group(__DIR__.'/../routes/admin.php');
             Route::middleware('web')->group(__DIR__.'/../routes/production.php');
             Route::middleware('web')->group(__DIR__.'/../routes/warehouse.php');
         },

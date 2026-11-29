@@ -44,7 +44,7 @@ class SupplierManagementTest extends TestCase
 
     public function test_non_warehouse_role_is_forbidden(): void
     {
-        $user = User::factory()->role(Role::AdminKasir)->create();
+        $user = User::factory()->role(Role::StaffProduksi)->create();
 
         $response = $this->actingAs($user)->post(route('warehouse.suppliers.store'), ['name' => 'Test']);
 

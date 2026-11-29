@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Menu\StoreMenuRequest;
@@ -21,42 +21,42 @@ class MenuController extends Controller
         $products = Product::with('category')->orderBy('name')->paginate(15);
         $categories = Category::where('type', 'product')->orderBy('name')->get();
 
-        return view('admin.menu.index', compact('products', 'categories'));
+        return view('owner.menu.index', compact('products', 'categories'));
     }
 
     public function create(): View
     {
         $categories = Category::where('type', 'product')->orderBy('name')->get();
 
-        return view('admin.menu.create', compact('categories'));
+        return view('owner.menu.create', compact('categories'));
     }
 
     public function store(StoreMenuRequest $request): RedirectResponse
     {
         Product::create($request->validated() + ['is_active' => true]);
 
-        return redirect()->route('admin.menu.index')->with('status', 'Menu berhasil ditambahkan.');
+        return redirect()->route('owner.menu.index')->with('status', 'Menu berhasil ditambahkan.');
     }
 
     public function edit(Product $product): View
     {
         $categories = Category::where('type', 'product')->orderBy('name')->get();
 
-        return view('admin.menu.edit', compact('product', 'categories'));
+        return view('owner.menu.edit', compact('product', 'categories'));
     }
 
     public function update(UpdateMenuRequest $request, Product $product): RedirectResponse
     {
         $product->update($request->validated());
 
-        return redirect()->route('admin.menu.index')->with('status', 'Menu berhasil diperbarui.');
+        return redirect()->route('owner.menu.index')->with('status', 'Menu berhasil diperbarui.');
     }
 
     public function toggleActive(Product $product): RedirectResponse
     {
         $product->update(['is_active' => ! $product->is_active]);
 
-        return redirect()->route('admin.menu.index')->with(
+        return redirect()->route('owner.menu.index')->with(
             'status',
             $product->is_active ? 'Menu diaktifkan kembali.' : 'Menu dinonaktifkan.'
         );

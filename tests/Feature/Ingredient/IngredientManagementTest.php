@@ -150,7 +150,6 @@ class IngredientManagementTest extends TestCase
     {
         return [
             'owner' => [Role::Owner],
-            'admin_kasir' => [Role::AdminKasir],
             'staff_produksi' => [Role::StaffProduksi],
         ];
     }

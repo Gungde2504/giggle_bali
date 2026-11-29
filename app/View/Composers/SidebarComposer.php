@@ -7,7 +7,6 @@ use App\Enums\Role;
 use App\Models\Ingredient;
 use App\Models\ProductionPlan;
 use App\Models\PurchaseOrder;
-use App\Models\Transaction;
 use Illuminate\View\View;
 
 /**
@@ -21,7 +20,6 @@ class SidebarComposer
         $role = auth()->user()?->role;
 
         [$badges, $highlight] = match ($role) {
-            Role::AdminKasir => $this->forAdminKasir(),
             Role::StaffGudang => $this->forStaffGudang(),
             Role::StaffProduksi => $this->forStaffProduksi(),
             Role::Owner => $this->forOwner(),
@@ -30,22 +28,6 @@ class SidebarComposer
 
         $view->with('sidebarBadges', $badges);
         $view->with('sidebarHighlight', $highlight);
-    }
-
-    private function forAdminKasir(): array
-    {
-        $todayTransactions = Transaction::whereDate('transacted_at', today())->count();
-
-        return [
-            ['admin.transactions.index' => $todayTransactions],
-            [
-                'label' => 'Transaksi Hari Ini',
-                'value' => $todayTransactions,
-                'description' => 'Simulasi transaksi POS berjalan otomatis lewat scheduler.',
-                'route' => 'admin.transactions.index',
-                'cta' => 'Lihat Transaksi',
-            ],
-        ];
     }
 
     private function forStaffGudang(): array

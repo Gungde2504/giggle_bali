@@ -12,14 +12,10 @@
 ])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau, role lain tetap brand biru-ungu -
-    // konsisten dengan dropdown profil & tombol aksi lain.
-    $isAdminRole = auth()->user()?->role === \App\Enums\Role::AdminKasir;
-    $accentBorderHover = $isAdminRole ? 'hover:border-admin/30' : 'hover:border-brand/30';
-    $accentRingOpen = $isAdminRole ? 'border-admin ring-1 ring-admin' : 'border-brand ring-1 ring-brand';
-    $accentSelectedBg = $isAdminRole ? 'bg-admin/10 text-admin' : 'bg-brand/10 text-brand';
-    $accentCheck = $isAdminRole ? 'text-admin' : 'text-admin';
-    $accentCheck = $isAdminRole ? 'text-admin' : 'text-brand';
+    $accentBorderHover = 'hover:border-brand/30';
+    $accentRingOpen = 'border-brand ring-1 ring-brand';
+    $accentSelectedBg = 'bg-brand/10 text-brand';
+    $accentCheck = 'text-brand';
 
     $selectedLabel = collect($options)->firstWhere('value', (string) $selected)['label'] ?? null;
 @endphp

@@ -1,13 +1,10 @@
 @props(['from', 'to'])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau, role lain tetap brand biru-ungu -
-    // konsisten dengan dropdown/select kustom lain.
-    $isAdminRole = auth()->user()?->role === \App\Enums\Role::AdminKasir;
-    $accentText = $isAdminRole ? 'text-admin' : 'text-brand';
-    $accentBorderHover = $isAdminRole ? 'hover:border-admin/30' : 'hover:border-brand/30';
-    $accentRingOpen = $isAdminRole ? 'border-admin ring-1 ring-admin' : 'border-brand ring-1 ring-brand';
-    $accentSelectedBg = $isAdminRole ? 'bg-admin/10 text-admin' : 'bg-brand/10 text-brand';
+    $accentText = 'text-brand';
+    $accentBorderHover = 'hover:border-brand/30';
+    $accentRingOpen = 'border-brand ring-1 ring-brand';
+    $accentSelectedBg = 'bg-brand/10 text-brand';
 
     $today = \Illuminate\Support\Carbon::today();
     $presets = [

@@ -1,13 +1,10 @@
 @props(['title' => null, 'description' => null])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau (gradient-admin), role lain tetap brand
-    // biru-ungu - konsisten dengan sidebar/stat-card/primary-button.
     $role = auth()->user()?->role;
-    $isAdminRole = $role === \App\Enums\Role::AdminKasir;
-    $accentGradient = $isAdminRole ? 'bg-gradient-admin' : 'bg-gradient-primary';
-    $accentGlow = $isAdminRole ? 'shadow-glow-admin-sm' : 'shadow-glow-sm';
-    $accentSoftHover = $isAdminRole ? 'group-hover:bg-admin/10 group-hover:text-admin' : 'group-hover:bg-brand/10 group-hover:text-brand';
+    $accentGradient = 'bg-gradient-primary';
+    $accentGlow = 'shadow-glow-sm';
+    $accentSoftHover = 'group-hover:bg-brand/10 group-hover:text-brand';
 @endphp
 
 <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-4 border-b border-line bg-surface px-4 sm:px-6 lg:px-8">

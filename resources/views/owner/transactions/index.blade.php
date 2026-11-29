@@ -20,8 +20,8 @@
                 <td class="whitespace-nowrap px-4 py-3">
                     <div class="flex items-center justify-center">
                         <a
-                            href="{{ route('admin.transactions.show', $transaction) }}"
-                            class="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-gradient-admin px-3 py-1.5 text-xs font-semibold text-white shadow-glow-admin-sm transition-all duration-150 hover:scale-105 hover:shadow-glow-admin-md active:scale-95"
+                            href="{{ route('owner.transactions.show', $transaction) }}"
+                            class="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-gradient-primary px-3 py-1.5 text-xs font-semibold text-white shadow-glow-sm transition-all duration-150 hover:scale-105 hover:shadow-glow-md active:scale-95"
                         >
                             <x-icon name="eye" class="h-3.5 w-3.5" />
                             Lihat Detail

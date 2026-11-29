@@ -11,20 +11,13 @@
             ]],
             ['label' => 'Manajemen', 'items' => [
                 ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'owner.users.index'],
+                ['label' => 'Menu', 'icon' => 'shopping-bag', 'route' => 'owner.menu.index'],
+                ['label' => 'Transaksi', 'icon' => 'receipt', 'route' => 'owner.transactions.index'],
             ]],
             ['label' => 'Laporan', 'items' => [
                 ['label' => 'Laporan Penjualan', 'icon' => 'chart-bar', 'route' => 'owner.reports.sales'],
                 ['label' => 'Laporan Persediaan', 'icon' => 'cube', 'route' => 'owner.reports.inventory'],
                 ['label' => 'Laporan Produksi', 'icon' => 'beaker', 'route' => 'owner.reports.production'],
-            ]],
-        ],
-        Role::AdminKasir => [
-            ['label' => 'Overview', 'items' => [
-                ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'dashboard'],
-            ]],
-            ['label' => 'Operasional', 'items' => [
-                ['label' => 'Menu', 'icon' => 'shopping-bag', 'route' => 'admin.menu.index'],
-                ['label' => 'Transaksi', 'icon' => 'receipt', 'route' => 'admin.transactions.index'],
             ]],
         ],
         Role::StaffProduksi => [
@@ -65,19 +58,16 @@
     $badges = $sidebarBadges ?? [];
     $highlight = $sidebarHighlight ?? null;
 
-    // Role Admin/Kasir pakai aksen hijau (gradient-admin) di seluruh chrome
-    // sidebar, role lain tetap brand biru-ungu.
-    $isAdminRole = $role === Role::AdminKasir;
-    $accentGradient = $isAdminRole ? 'bg-gradient-admin' : 'bg-gradient-primary';
-    $accentGlow = $isAdminRole ? 'shadow-glow-admin-sm' : 'shadow-glow-sm';
-    $accentWash = $isAdminRole ? 'bg-admin/5 hover:bg-admin/10' : 'bg-brand/5 hover:bg-brand/10';
-    $accentTextStrong = $isAdminRole ? 'text-admin-strong' : 'text-brand-strong';
+    $accentGradient = 'bg-gradient-primary';
+    $accentGlow = 'shadow-glow-sm';
+    $accentWash = 'bg-brand/5 hover:bg-brand/10';
+    $accentTextStrong = 'text-brand-strong';
 
     // Item nav aktif: dulu gradient solid memenuhi satu baris penuh ("ngeblok").
     // Sekarang cuma wash tipis + bar aksen kecil di kiri + teks/ikon berwarna -
     // pola "active indicator", bukan blok warna penuh.
-    $activeDot = $isAdminRole ? 'bg-admin' : 'bg-brand';
-    $activeBadge = $isAdminRole ? 'bg-admin/15 text-admin-strong' : 'bg-brand/15 text-brand-strong';
+    $activeDot = 'bg-brand';
+    $activeBadge = 'bg-brand/15 text-brand-strong';
 @endphp
 
 {{-- Backdrop drawer mobile/tablet --}}

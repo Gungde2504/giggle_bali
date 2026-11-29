@@ -1,9 +1,6 @@
 @php
-    // Role Admin/Kasir pakai aksen hijau, role lain tetap brand biru-ungu -
-    // konsisten dengan sidebar/topbar/tombol lain.
-    $isAdminRole = $user->role === \App\Enums\Role::AdminKasir;
-    $accentGradient = $isAdminRole ? 'bg-gradient-admin' : 'bg-gradient-primary';
-    $accentGlow = $isAdminRole ? 'shadow-glow-admin-sm' : 'shadow-glow-sm';
+    $accentGradient = 'bg-gradient-primary';
+    $accentGlow = 'shadow-glow-sm';
 @endphp
 
 <x-app-layout title="Profil Saya" description="Kelola informasi akun dan keamanan Anda.">

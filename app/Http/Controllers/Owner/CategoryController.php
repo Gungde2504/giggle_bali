@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Menu\StoreCategoryRequest;
@@ -18,7 +18,7 @@ class CategoryController extends Controller
     {
         Category::create($request->validated() + ['type' => 'product']);
 
-        return redirect()->route('admin.menu.index')->with('status', 'Kategori berhasil ditambahkan.');
+        return redirect()->route('owner.menu.index')->with('status', 'Kategori berhasil ditambahkan.');
     }
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
@@ -27,7 +27,7 @@ class CategoryController extends Controller
 
         $category->update($request->validated());
 
-        return redirect()->route('admin.menu.index')->with('status', 'Kategori berhasil diperbarui.');
+        return redirect()->route('owner.menu.index')->with('status', 'Kategori berhasil diperbarui.');
     }
 
     public function destroy(Category $category): RedirectResponse
@@ -35,11 +35,11 @@ class CategoryController extends Controller
         abort_unless($category->type === 'product', 404);
 
         if ($category->products()->exists()) {
-            return redirect()->route('admin.menu.index')->with('error', 'Kategori masih dipakai oleh menu, tidak bisa dihapus.');
+            return redirect()->route('owner.menu.index')->with('error', 'Kategori masih dipakai oleh menu, tidak bisa dihapus.');
         }
 
         $category->delete();
 
-        return redirect()->route('admin.menu.index')->with('status', 'Kategori berhasil dihapus.');
+        return redirect()->route('owner.menu.index')->with('status', 'Kategori berhasil dihapus.');
     }
 }

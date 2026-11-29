@@ -36,17 +36,17 @@ class UserManagementTest extends TestCase
         $owner = $this->owner();
 
         $response = $this->actingAs($owner)->post(route('owner.users.store'), [
-            'name' => 'Kasir Baru',
-            'email' => 'kasir.baru@gigglebali.test',
-            'role' => Role::AdminKasir->value,
+            'name' => 'Gudang Baru',
+            'email' => 'gudang.baru@gigglebali.test',
+            'role' => Role::StaffGudang->value,
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
 
         $response->assertRedirect(route('owner.users.index'));
         $this->assertDatabaseHas('users', [
-            'email' => 'kasir.baru@gigglebali.test',
-            'role' => Role::AdminKasir->value,
+            'email' => 'gudang.baru@gigglebali.test',
+            'role' => Role::StaffGudang->value,
         ]);
     }
 
@@ -109,7 +109,7 @@ class UserManagementTest extends TestCase
         $response = $this->actingAs($staff)->post(route('owner.users.store'), [
             'name' => 'Percobaan',
             'email' => 'percobaan@gigglebali.test',
-            'role' => Role::AdminKasir->value,
+            'role' => Role::StaffGudang->value,
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);

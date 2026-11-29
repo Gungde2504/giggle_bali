@@ -49,7 +49,7 @@
                             >
                                 <x-icon name="pencil" class="h-4 w-4" />
                             </button>
-                            <form method="POST" action="{{ route('admin.menu.toggle-active', $product) }}">
+                            <form method="POST" action="{{ route('owner.menu.toggle-active', $product) }}">
                                 @csrf
                                 @method('PATCH')
                                 <button
@@ -65,11 +65,11 @@
                     </td>
                 </tr>
 
-                {{-- Modal edit per baris - form sama dengan admin/menu/edit.blade.php, dipindah ke
-                     pop up supaya admin tidak perlu pindah halaman (lihat juga catatan _form/
+                {{-- Modal edit per baris - form sama dengan owner/menu/edit.blade.php, dipindah ke
+                     pop up supaya tidak perlu pindah halaman (lihat juga catatan _form/
                      _edit_product_id di bawah untuk auto-buka modal saat validasi gagal). --}}
                 <x-modal :name="'edit-menu-' . $product->id" max-width="md" :show="old('_form') === 'edit-menu' && (int) old('_edit_product_id') === $product->id" focusable>
-                    <form method="POST" action="{{ route('admin.menu.update', $product) }}">
+                    <form method="POST" action="{{ route('owner.menu.update', $product) }}">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="_form" value="edit-menu">
@@ -146,14 +146,14 @@
         </x-data-table>
     </div>
 
-    {{-- Modal tambah menu - form sama dengan admin/menu/create.blade.php, dipindah ke pop up. --}}
+    {{-- Modal tambah menu - form sama dengan owner/menu/create.blade.php, dipindah ke pop up. --}}
     <x-modal name="create-menu" max-width="md" :show="old('_form') === 'create-menu'" focusable>
-        <form method="POST" action="{{ route('admin.menu.store') }}">
+        <form method="POST" action="{{ route('owner.menu.store') }}">
             @csrf
             <input type="hidden" name="_form" value="create-menu">
 
             <div class="flex items-start gap-4 border-b border-line p-6">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-admin text-white shadow-glow-admin-sm">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-primary text-white shadow-glow-sm">
                     <x-icon name="shopping-bag" class="h-5 w-5" />
                 </span>
                 <div class="min-w-0">
@@ -218,7 +218,7 @@
             <ul class="mt-4 max-h-64 space-y-2 overflow-y-auto">
                 @forelse ($categories as $category)
                     <li class="flex items-center gap-2">
-                        <form method="POST" action="{{ route('admin.menu-categories.update', $category) }}" class="flex flex-1 items-center gap-2">
+                        <form method="POST" action="{{ route('owner.menu-categories.update', $category) }}" class="flex flex-1 items-center gap-2">
                             @csrf
                             @method('PUT')
                             <input
@@ -236,7 +236,7 @@
                                 <x-icon name="clipboard-check" class="h-4 w-4" />
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('admin.menu-categories.destroy', $category) }}" onsubmit="return confirm('Hapus kategori {{ $category->name }}?')">
+                        <form method="POST" action="{{ route('owner.menu-categories.destroy', $category) }}" onsubmit="return confirm('Hapus kategori {{ $category->name }}?')">
                             @csrf
                             @method('DELETE')
                             <button
@@ -254,7 +254,7 @@
                 @endforelse
             </ul>
 
-            <form method="POST" action="{{ route('admin.menu-categories.store') }}" class="mt-4 border-t border-line pt-4">
+            <form method="POST" action="{{ route('owner.menu-categories.store') }}" class="mt-4 border-t border-line pt-4">
                 @csrf
                 <x-input-label for="new_category_name" value="Kategori Baru" />
                 <div class="mt-1 flex items-center gap-2">

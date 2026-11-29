@@ -1,12 +1,7 @@
 @props(['status' => 'neutral', 'label' => null])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau untuk status "info" (gradient-admin),
-    // bukan brand biru-ungu - konsisten dengan tombol/dropdown lain di role ini.
-    $isAdminRole = auth()->user()?->role === \App\Enums\Role::AdminKasir;
-    $infoClasses = $isAdminRole
-        ? 'bg-gradient-admin shadow-glow-admin-sm'
-        : 'bg-gradient-primary shadow-glow-sm';
+    $infoClasses = 'bg-gradient-primary shadow-glow-sm';
 
     // Status "hasil" (berhasil/menunggu/gagal/aktif) pakai chip gradient solid +
     // ikon yang sama persis dengan tombol aksi (gradient-add/-warn/-danger) -

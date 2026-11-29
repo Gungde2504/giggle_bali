@@ -1,14 +1,11 @@
 @props(['name', 'value' => null, 'label' => null, 'size' => 'sm', 'required' => false, 'id' => null])
 
 @php
-    // Role Admin/Kasir pakai aksen hijau, role lain tetap brand biru-ungu -
-    // konsisten dengan dropdown/select kustom lain.
-    $isAdminRole = auth()->user()?->role === \App\Enums\Role::AdminKasir;
-    $accentGradient = $isAdminRole ? 'bg-gradient-admin' : 'bg-gradient-primary';
-    $accentRing = $isAdminRole ? 'ring-admin' : 'ring-brand';
-    $accentText = $isAdminRole ? 'text-admin' : 'text-brand';
-    $accentBorderHover = $isAdminRole ? 'hover:border-admin/30' : 'hover:border-brand/30';
-    $accentRingOpen = $isAdminRole ? 'border-admin ring-1 ring-admin' : 'border-brand ring-1 ring-brand';
+    $accentGradient = 'bg-gradient-primary';
+    $accentRing = 'ring-brand';
+    $accentText = 'text-brand';
+    $accentBorderHover = 'hover:border-brand/30';
+    $accentRingOpen = 'border-brand ring-1 ring-brand';
 
     // size="md" dipakai saat date-picker jadi field form biasa (disandingkan
     // dengan x-text-input/x-select-dropdown lain yang pakai bg-surface+text-sm);

@@ -173,7 +173,6 @@ class RecipeManagementTest extends TestCase
     {
         return [
             'owner' => [Role::Owner],
-            'admin_kasir' => [Role::AdminKasir],
             'staff_gudang' => [Role::StaffGudang],
         ];
     }
