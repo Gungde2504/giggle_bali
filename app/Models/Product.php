@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'price', 'is_active'])]
+#[Fillable(['category_id', 'name', 'price', 'is_active', 'popularity_weight'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
@@ -21,6 +21,7 @@ class Product extends Model
         return [
             'price' => 'decimal:2',
             'is_active' => 'boolean',
+            'popularity_weight' => 'integer',
         ];
     }
 
