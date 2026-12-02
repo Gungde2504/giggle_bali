@@ -1,5 +1,12 @@
 <x-app-layout title="Laporan Persediaan" description="Peringatan stok rendah, bahan mendekati kedaluwarsa, dan pergerakan stok dalam periode terpilih.">
     <div class="space-y-6">
+        <div class="flex justify-end">
+            <x-export-buttons
+                :pdf-url="route('owner.reports.inventory.export.pdf', request()->only(['from', 'to']))"
+                :excel-url="route('owner.reports.inventory.export.excel', request()->only(['from', 'to']))"
+            />
+        </div>
+
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <x-stat-card label="Bahan Stok Rendah" :count-to="$lowStock->count()" suffix=" item" icon="exclamation-triangle" accent="warning" />
             <x-stat-card label="Bahan Akan Kedaluwarsa (7 hari)" :count-to="$expiring->count()" suffix=" item" icon="cube" accent="danger" />

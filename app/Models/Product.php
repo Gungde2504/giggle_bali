@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'price', 'is_active', 'popularity_weight'])]
+#[Fillable(['category_id', 'name', 'price', 'is_active', 'is_semi_finished', 'popularity_weight'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
@@ -21,6 +21,7 @@ class Product extends Model
         return [
             'price' => 'decimal:2',
             'is_active' => 'boolean',
+            'is_semi_finished' => 'boolean',
             'popularity_weight' => 'integer',
         ];
     }
@@ -51,5 +52,17 @@ class Product extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /**
+     * PENYESUAIAN-TA.md Bagian 3: produk yang benar-benar dijual ke pelanggan -
+     * aktif DAN bukan bahan setengah jadi (sirup/cold brew/gelato base batch
+     * pagi). Generator transaksi dummy (TransactionSimulatorService) wajib
+     * pakai scope ini, bukan scopeActive() langsung, supaya item internal
+     * produksi tidak pernah terjual di simulasi.
+     */
+    public function scopeSellable(Builder $query): Builder
+    {
+        return $query->active()->where('is_semi_finished', false);
     }
 }

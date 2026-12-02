@@ -13,16 +13,17 @@ Route::get('/', function () {
 });
 
 // Titik landing generik pasca-login (dipakai oleh alur Breeze bawaan di
-// app/Http/Controllers/Auth/*). Owner sudah punya dashboard sendiri di
-// routes/owner.php (struktur-folder §2 & §5); role lain menyusul di
-// langkah Tahap 5 berikutnya dan untuk sementara tetap memakai tampilan
-// generik ini supaya tidak ada regresi.
+// app/Http/Controllers/Auth/*, selalu lewat nama route "dashboard" ini -
+// jangan dihapus walau tiap role sudah punya dashboard sendiri). Semua
+// role kini punya dashboard masing-masing di routes/{owner,production,
+// warehouse}.php; route ini hanya meneruskan ke dashboard role yang benar.
 Route::get('/dashboard', function () {
-    if (auth()->user()->role === Role::Owner) {
-        return redirect()->route('owner.dashboard');
-    }
-
-    return view('dashboard');
+    return match (auth()->user()->role) {
+        Role::Owner => redirect()->route('owner.dashboard'),
+        Role::StaffProduksi => redirect()->route('production.dashboard'),
+        Role::StaffGudang => redirect()->route('warehouse.dashboard'),
+        default => view('dashboard'),
+    };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

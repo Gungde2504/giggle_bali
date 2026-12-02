@@ -4,7 +4,11 @@
             <div class="rounded-lg bg-success/10 px-4 py-3 text-sm font-medium text-success">{{ session('status') }}</div>
         @endif
 
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <x-export-buttons
+                :pdf-url="route('warehouse.stock-opnames.export.pdf')"
+                :excel-url="route('warehouse.stock-opnames.export.excel')"
+            />
             <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-opname')">
                 <x-icon name="plus" class="h-4 w-4" />
                 Catat Stock Opname

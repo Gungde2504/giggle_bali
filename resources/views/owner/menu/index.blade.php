@@ -8,22 +8,44 @@
             <div class="rounded-lg bg-danger/10 px-4 py-3 text-sm font-medium text-danger">{{ session('error') }}</div>
         @endif
 
-        <div class="flex flex-wrap items-center justify-end gap-2">
-            <x-secondary-button type="button" x-on:click="$dispatch('open-modal', 'categories')">
-                <x-icon name="clipboard-list" class="h-4 w-4" />
-                Kelola Kategori
-            </x-secondary-button>
-            <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-menu')">
-                <x-icon name="shopping-bag" class="h-4 w-4" />
-                Tambah Menu
-            </x-primary-button>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="Filter kategori menu" class="flex flex-wrap items-center gap-2">
+                <a
+                    href="{{ route('owner.menu.index') }}"
+                    @if (! $activeCategoryId) aria-current="page" @endif
+                    class="focus-ring rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 {{ ! $activeCategoryId ? 'bg-gradient-primary text-white shadow-glow-sm' : 'text-subtle hover:bg-page hover:text-ink' }}"
+                >
+                    Semua
+                </a>
+                @foreach ($categories as $category)
+                    <a
+                        href="{{ route('owner.menu.index', ['category' => $category->id]) }}"
+                        @if ($activeCategoryId === $category->id) aria-current="page" @endif
+                        class="focus-ring rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 {{ $activeCategoryId === $category->id ? 'bg-gradient-primary text-white shadow-glow-sm' : 'text-subtle hover:bg-page hover:text-ink' }}"
+                    >
+                        {{ $category->name }}
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <x-export-buttons :excel-url="route('owner.menu.export.excel', request()->only('category'))" />
+                <x-secondary-button type="button" x-on:click="$dispatch('open-modal', 'categories')">
+                    <x-icon name="clipboard-list" class="h-4 w-4" />
+                    Kelola Kategori
+                </x-secondary-button>
+                <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-menu')">
+                    <x-icon name="shopping-bag" class="h-4 w-4" />
+                    Tambah Menu
+                </x-primary-button>
+            </div>
         </div>
 
         <x-data-table
             :headers="['Nama', 'Kategori', 'Harga', 'Status', ['label' => 'Aksi', 'align' => 'center']]"
             :empty="$products->isEmpty()"
-            empty-title="Belum ada menu"
-            empty-description="Tambahkan menu pertama agar bisa mulai dijual dan dipakai di resep."
+            :empty-title="$activeCategoryId ? 'Belum ada menu di kategori ini' : 'Belum ada menu'"
+            :empty-description="$activeCategoryId ? 'Tambahkan menu baru di kategori ini atau pilih tab Semua.' : 'Tambahkan menu pertama agar bisa mulai dijual dan dipakai di resep.'"
         >
             <x-slot name="emptyAction">
                 <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-menu')">Tambah Menu</x-primary-button>
@@ -130,6 +152,26 @@
                                     <x-input-error :messages="$errors->get('price')" class="mt-2" />
                                 @endif
                             </div>
+
+                            <div>
+                                <label for="edit_is_semi_finished_{{ $product->id }}" class="flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3 py-2.5">
+                                    <input
+                                        id="edit_is_semi_finished_{{ $product->id }}"
+                                        type="checkbox"
+                                        name="is_semi_finished"
+                                        value="1"
+                                        class="mt-0.5 rounded border-line text-brand focus:ring-brand"
+                                        @checked(old('_edit_product_id') == $product->id ? old('is_semi_finished') : $product->is_semi_finished)
+                                    >
+                                    <span>
+                                        <span class="block text-sm font-medium text-ink">Bahan Setengah Jadi (Batch Internal)</span>
+                                        <span class="block text-xs text-subtle">Tidak dijual ke pelanggan dan tidak muncul di simulasi transaksi - hanya dipakai internal oleh Staff Produksi.</span>
+                                    </span>
+                                </label>
+                                @if (old('_edit_product_id') == $product->id)
+                                    <x-input-error :messages="$errors->get('is_semi_finished')" class="mt-2" />
+                                @endif
+                            </div>
                         </div>
 
                         <div class="flex items-center justify-end gap-2 rounded-b-2xl border-t border-line bg-page px-6 py-4">
@@ -199,6 +241,19 @@
                     </div>
                     @if (old('_form') === 'create-menu')
                         <x-input-error :messages="$errors->get('price')" class="mt-2" />
+                    @endif
+                </div>
+
+                <div>
+                    <label for="create_is_semi_finished" class="flex items-start gap-2.5 rounded-lg border border-line bg-page px-3 py-2.5">
+                        <input id="create_is_semi_finished" type="checkbox" name="is_semi_finished" value="1" class="mt-0.5 rounded border-line text-brand focus:ring-brand" @checked(old('_form') === 'create-menu' && old('is_semi_finished'))>
+                        <span>
+                            <span class="block text-sm font-medium text-ink">Bahan Setengah Jadi (Batch Internal)</span>
+                            <span class="block text-xs text-subtle">Tidak dijual ke pelanggan dan tidak muncul di simulasi transaksi - hanya dipakai internal oleh Staff Produksi (mis. sirup, cold brew, gelato base).</span>
+                        </span>
+                    </label>
+                    @if (old('_form') === 'create-menu')
+                        <x-input-error :messages="$errors->get('is_semi_finished')" class="mt-2" />
                     @endif
                 </div>
             </div>

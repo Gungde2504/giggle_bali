@@ -22,7 +22,7 @@ class TransactionSimulatorService
      */
     public function run(?string $transactionCode = null): SimulationLog
     {
-        $products = Product::active()->get();
+        $products = Product::sellable()->get();
 
         if ($products->isEmpty()) {
             return SimulationLog::create([

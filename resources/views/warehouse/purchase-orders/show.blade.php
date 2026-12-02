@@ -15,10 +15,13 @@
             <div class="rounded-lg bg-success/10 px-4 py-3 text-sm font-medium text-success">{{ session('status') }}</div>
         @endif
 
-        <a href="{{ route('warehouse.purchase-orders.index') }}" class="focus-ring inline-flex items-center gap-1 rounded text-sm font-medium text-subtle hover:text-ink">
-            <x-icon name="chevron-down" class="h-4 w-4 rotate-90" />
-            Kembali ke daftar PO
-        </a>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('warehouse.purchase-orders.index') }}" class="focus-ring inline-flex items-center gap-1 rounded text-sm font-medium text-subtle hover:text-ink">
+                <x-icon name="chevron-down" class="h-4 w-4 rotate-90" />
+                Kembali ke daftar PO
+            </a>
+            <x-export-buttons pdf-url="{{ route('warehouse.purchase-orders.export.pdf', $purchaseOrder) }}" />
+        </div>
 
         <div class="rounded-2xl border border-line bg-surface p-6 shadow-card">
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">

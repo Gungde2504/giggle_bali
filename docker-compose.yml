@@ -3,6 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: giggle_bali-app:latest
     container_name: giggle_bali_app
     restart: unless-stopped
     working_dir: /var/www/html
@@ -16,6 +17,33 @@ services:
       - DB_PORT=3306
     depends_on:
       - mysql
+    networks:
+      - giggle_bali
+
+  # FR-11, ALUR §3: Laravel Scheduler butuh proses yang memicu
+  # `schedule:run` tiap menit - `php artisan serve` di service `app`
+  # cuma server HTTP, tidak pernah menjalankan scheduled command apa pun.
+  # `schedule:work` adalah loop bawaan Laravel yang menunggu lalu memicu
+  # tugas yang due, jadi tidak perlu cron terpisah di dalam image.
+  scheduler:
+    image: giggle_bali-app:latest
+    container_name: giggle_bali_scheduler
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - .:/var/www/html
+      - giggle_bali_vendor:/var/www/html/vendor
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      # scheduler cuma proses CLI, bukan HTTP - route/config cache tidak
+      # perlu, dan menghindari race berebut file cache dengan service app
+      # saat kedua container start/restart bersamaan.
+      - SKIP_ARTISAN_CACHE=true
+    depends_on:
+      - mysql
+      - app
     networks:
       - giggle_bali
 

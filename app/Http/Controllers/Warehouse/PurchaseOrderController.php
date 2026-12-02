@@ -3,15 +3,20 @@
 namespace App\Http\Controllers\Warehouse;
 
 use App\Enums\PurchaseOrderStatus;
+use App\Exports\PurchaseOrderExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Purchasing\StorePurchaseOrderRequest;
 use App\Models\Ingredient;
 use App\Models\PurchaseOrder;
 use App\Models\Supplier;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * FR-34, FR-37: PO dibuat sebagai draft, lalu dipesan (ordered) lewat
@@ -27,6 +32,13 @@ class PurchaseOrderController extends Controller
         $ingredients = Ingredient::active()->with('unit')->orderBy('name')->get();
 
         return view('warehouse.purchase-orders.index', compact('purchaseOrders', 'suppliers', 'ingredients'));
+    }
+
+    public function exportExcel(): BinaryFileResponse
+    {
+        $purchaseOrders = PurchaseOrder::with(['supplier', 'items'])->latest('order_date')->get();
+
+        return Excel::download(new PurchaseOrderExport($purchaseOrders), 'pembelian-'.now()->format('Ymd').'.xlsx');
     }
 
     public function create(): View
@@ -70,6 +82,14 @@ class PurchaseOrderController extends Controller
         $purchaseOrder->load(['supplier', 'items.ingredient']);
 
         return view('warehouse.purchase-orders.show', compact('purchaseOrder'));
+    }
+
+    public function exportPdf(PurchaseOrder $purchaseOrder): Response
+    {
+        $purchaseOrder->load(['supplier', 'items.ingredient']);
+
+        return Pdf::loadView('exports.pdf.purchase-order', compact('purchaseOrder'))
+            ->download($purchaseOrder->po_number.'.pdf');
     }
 
     public function markAsOrdered(PurchaseOrder $purchaseOrder): RedirectResponse

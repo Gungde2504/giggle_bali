@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Production;
 
 use App\Enums\StockMovementType;
+use App\Exports\WasteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreWasteRequest;
 use App\Models\Ingredient;
@@ -13,6 +14,8 @@ use App\Services\Inventory\StockService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * FR-23: waste bahan baku atau produk jadi. Waste bahan memicu
@@ -29,6 +32,13 @@ class WasteController extends Controller
         $productionRecords = ProductionRecord::with('product')->latest('produced_at')->get();
 
         return view('production.waste.index', compact('wasteRecords', 'ingredients', 'products', 'productionRecords'));
+    }
+
+    public function exportExcel(): BinaryFileResponse
+    {
+        $wasteRecords = WasteRecord::with(['ingredient', 'product'])->latest('wasted_at')->get();
+
+        return Excel::download(new WasteExport($wasteRecords), 'waste-'.now()->format('Ymd').'.xlsx');
     }
 
     public function create(): View

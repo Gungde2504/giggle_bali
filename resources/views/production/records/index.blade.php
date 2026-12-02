@@ -4,7 +4,8 @@
             <div class="rounded-lg bg-success/10 px-4 py-3 text-sm font-medium text-success">{{ session('status') }}</div>
         @endif
 
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-end gap-2">
+            <x-export-buttons excel-url="{{ route('production.records.export.excel') }}" />
             <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-record')">
                 <x-icon name="plus" class="h-4 w-4" />
                 Catat Hasil Produksi

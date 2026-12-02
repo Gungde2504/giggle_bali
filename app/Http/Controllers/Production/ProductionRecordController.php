@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Production;
 
+use App\Exports\ProductionRecordExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreProductionRecordRequest;
 use App\Models\Product;
 use App\Models\ProductionRecord;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * FR-21: catat hasil produksi. Append-only (audit trail).
@@ -20,6 +23,13 @@ class ProductionRecordController extends Controller
         $products = Product::active()->orderBy('name')->get();
 
         return view('production.records.index', compact('records', 'products'));
+    }
+
+    public function exportExcel(): BinaryFileResponse
+    {
+        $records = ProductionRecord::with('product')->latest('produced_at')->get();
+
+        return Excel::download(new ProductionRecordExport($records), 'hasil-produksi-'.now()->format('Ymd').'.xlsx');
     }
 
     public function create(): View

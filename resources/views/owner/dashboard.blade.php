@@ -56,10 +56,6 @@
             <div class="rounded-2xl border border-line bg-surface p-5 shadow-card lg:col-span-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-sm font-semibold text-ink">Tren Penjualan 7 Hari Terakhir</h2>
-                    <div class="flex items-center gap-2 text-xs text-subtle">
-                        Mencakup transaksi
-                        <x-status-badge status="simulation" />
-                    </div>
                 </div>
 
                 <div

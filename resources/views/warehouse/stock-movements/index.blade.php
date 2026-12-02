@@ -1,4 +1,11 @@
 <x-app-layout title="Stok Masuk/Keluar" description="Ledger seluruh pergerakan stok bahan baku (read-only).">
+    <div class="mb-4 flex justify-end">
+        <x-export-buttons
+            :pdf-url="route('warehouse.stock-movements.export.pdf')"
+            :excel-url="route('warehouse.stock-movements.export.excel')"
+        />
+    </div>
+
     <x-data-table
         :headers="['Waktu', 'Bahan', 'Jenis', 'Kuantitas', 'Saldo Setelah', 'Catatan']"
         :empty="$movements->isEmpty()"

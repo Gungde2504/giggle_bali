@@ -58,4 +58,33 @@ class TransactionSimulatorServiceTest extends TestCase
         $this->assertDatabaseCount('transactions', 1);
         $this->assertSame(1, \App\Models\Transaction::where('transaction_code', 'TRX-REPLAY-TEST')->count());
     }
+
+    /**
+     * PENYESUAIAN-TA.md Bagian 3: bahan setengah jadi (batch internal) tidak
+     * boleh pernah "terjual" di simulasi transaksi, meskipun ditandai aktif.
+     */
+    public function test_semi_finished_products_never_appear_in_simulated_transaction(): void
+    {
+        Product::factory()->count(3)->create(['is_active' => true, 'is_semi_finished' => false]);
+        $semiFinished = Product::factory()->create(['is_active' => true, 'is_semi_finished' => true]);
+
+        $log = (new TransactionSimulatorService)->run();
+
+        $this->assertSame('success', $log->status);
+        $transaction = \App\Models\Transaction::first();
+        $this->assertFalse(
+            $transaction->items->contains('product_id', $semiFinished->id),
+            'Produk semi-finished tidak boleh muncul di item transaksi simulasi.'
+        );
+    }
+
+    public function test_skips_when_only_semi_finished_products_are_active(): void
+    {
+        Product::factory()->count(3)->create(['is_active' => true, 'is_semi_finished' => true]);
+
+        $log = (new TransactionSimulatorService)->run();
+
+        $this->assertSame('skipped', $log->status);
+        $this->assertDatabaseCount('transactions', 0);
+    }
 }

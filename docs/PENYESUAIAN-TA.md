@@ -128,17 +128,23 @@ seiring progres.
 Supaya narasi "make-to-order vs penyiapan bahan setengah jadi" di laporan
 TA benar-benar tercermin di data, bukan cuma di teks.
 
-- [ ] Migration baru: tambah kolom pada tabel `products`:
+- [x] Migration baru: tambah kolom pada tabel `products`:
   ```php
   Schema::table('products', function (Blueprint $table) {
       $table->boolean('is_semi_finished')->default(false)->after('is_active');
   });
   ```
-- [ ] Update `app/Models/Product.php`: tambahkan `is_semi_finished` ke `#[Fillable(...)]` dan ke `casts()` (`'boolean'`).
-- [ ] Update `StoreMenuRequest`/`UpdateMenuRequest` (atau request baru khusus) agar Owner/Manager bisa menandai suatu "produk" sebagai bahan setengah jadi (sirup, cold brew base, dsb) — item ini **tidak** tampil di generator transaksi dummy / menu jual, hanya dipakai internal oleh Staff Produksi.
-- [ ] Update `scopeActive()` atau tambah `scopeSellable()` di `Product.php` supaya generator transaksi (`TransactionSimulatorService`) hanya memilih produk yang **bukan** `is_semi_finished`.
-- [ ] Update view & form terkait (menu Owner) untuk menampilkan toggle ini.
-- [ ] Tambahkan test singkat: produk `is_semi_finished = true` tidak pernah muncul di transaksi simulasi.
+  (`database/migrations/2026_11_30_090000_add_is_semi_finished_to_products_table.php`.)
+- [x] Update `app/Models/Product.php`: tambahkan `is_semi_finished` ke `#[Fillable(...)]` dan ke `casts()` (`'boolean'`).
+- [x] Update `StoreMenuRequest`/`UpdateMenuRequest` (atau request baru khusus) agar Owner/Manager bisa menandai suatu "produk" sebagai bahan setengah jadi (sirup, cold brew base, dsb) — item ini **tidak** tampil di generator transaksi dummy / menu jual, hanya dipakai internal oleh Staff Produksi.
+  (Rule `is_semi_finished` => `['sometimes', 'boolean']` ditambah ke kedua request; `MenuController::store()`/`update()` pakai `$request->boolean('is_semi_finished')` supaya checkbox tak tercentang tersimpan sebagai `false`, bukan hilang dari payload.)
+- [x] Update `scopeActive()` atau tambah `scopeSellable()` di `Product.php` supaya generator transaksi (`TransactionSimulatorService`) hanya memilih produk yang **bukan** `is_semi_finished`.
+  (`scopeSellable()` = `active()` + `is_semi_finished = false`; `TransactionSimulatorService::run()` diganti dari `Product::active()` ke `Product::sellable()`.)
+- [x] Update view & form terkait (menu Owner) untuk menampilkan toggle ini.
+  (Checkbox "Bahan Setengah Jadi (Batch Internal)" ditambah di `owner/menu/create.blade.php`, `owner/menu/edit.blade.php`, dan kedua modal create/edit di `owner/menu/index.blade.php`.)
+- [x] Tambahkan test singkat: produk `is_semi_finished = true` tidak pernah muncul di transaksi simulasi.
+  (`TransactionSimulatorServiceTest::test_semi_finished_products_never_appear_in_simulated_transaction` +
+  `test_skips_when_only_semi_finished_products_are_active`. Hasil: 127 passed, 0 failed.)
 
 > Catatan: ini perubahan skema yang disengaja untuk menyamakan kode dengan
 > narasi TA. Kalau dirasa terlalu besar untuk sisa waktu pengerjaan, alternatif
@@ -155,18 +161,13 @@ Laporan TA menyebut "selisih antara estimasi pemakaian dari resep dan
 pemakaian nyata dapat direkonsiliasi secara tercatat" — ini perlu ada
 representasi konkret di sistem, bukan cuma klaim.
 
-- [ ] Tambah method baru di `app/Services/Inventory/InventoryReportService.php`
-  (atau service baru `ReconciliationReportService`) yang:
+- [x] Tambah service baru `app/Services/Inventory/ReconciliationReportService.php` yang:
   1. Memanggil `IngredientRequirementService::estimate($from, $to)` → estimasi per bahan.
   2. Mengambil total `IngredientUsage::whereBetween('used_at', [$from, $to])->groupBy('ingredient_id')->sum('quantity')` → aktual per bahan.
-  3. Menghitung selisih (`estimasi - aktual`) per bahan.
-- [ ] Tambah route baru di `routes/owner.php`:
-  ```php
-  Route::get('reports/reconciliation', [ReconciliationReportController::class, 'index'])
-      ->name('reports.reconciliation');
-  ```
-- [ ] Buat controller & view sederhana (tabel: bahan | estimasi | aktual | selisih | % selisih), filter periode pakai `ReportPeriodRequest` yang sudah ada.
-- [ ] Tambah test: `tests/Feature/Report/ReconciliationReportServiceTest.php` — verifikasi angka estimasi dan aktual dihitung benar untuk data contoh.
+  3. Menghitung selisih (`estimasi - aktual`) per bahan beserta persentasenya.
+- [x] Tambah route baru di `routes/owner.php` (`owner.reports.reconciliation`).
+- [x] Buat `app/Http/Controllers/Report/ReconciliationReportController.php` & view `resources/views/reports/reconciliation.blade.php` (tabel: bahan | estimasi | aktual | selisih | % selisih), filter periode pakai `ReportPeriodRequest` yang sudah ada. Link ditambahkan di sidebar Owner ("Rekonsiliasi Bahan").
+- [x] Tambah test: `tests/Feature/Report/ReconciliationReportServiceTest.php` (4 test) — verifikasi angka estimasi dan aktual dihitung benar, termasuk kasus bahan hanya punya aktual tanpa estimasi, dan filter periode. `php artisan test` → 195 passed.
 
 ---
 

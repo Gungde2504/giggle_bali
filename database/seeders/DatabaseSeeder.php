@@ -15,12 +15,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            CategorySeeder::class,
-            ProductSeeder::class,
-            GelatoFlavorIngredientSeeder::class,
             RoleUserSeeder::class,
+            CategorySeeder::class,
+            UnitSeeder::class,
             IngredientSeeder::class,
-            ProductRecipeSeeder::class,
+            GelatoFlavorIngredientSeeder::class,
+            SupplierSeeder::class,
+            IngredientStockSeeder::class,
+            ProductSeeder::class,
+            SemiFinishedProductSeeder::class,
+            RecipeSeeder::class,
+            PurchaseOrderSeeder::class,
+            StockOpnameSeeder::class,
         ]);
     }
 }

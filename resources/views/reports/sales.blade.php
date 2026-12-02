@@ -1,6 +1,12 @@
 <x-app-layout title="Laporan Penjualan" description="Ringkasan penjualan, tren per hari, dan produk terlaris dalam periode terpilih.">
     <div class="space-y-6">
-        <x-date-range-filter :from="$from" :to="$to" />
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <x-date-range-filter :from="$from" :to="$to" />
+            <x-export-buttons
+                :pdf-url="route('owner.reports.sales.export.pdf', request()->only(['from', 'to']))"
+                :excel-url="route('owner.reports.sales.export.excel', request()->only(['from', 'to']))"
+            />
+        </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <x-stat-card label="Jumlah Transaksi" :count-to="$summary['transaction_count']" icon="receipt" accent="brand" />

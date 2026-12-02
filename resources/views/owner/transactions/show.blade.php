@@ -6,16 +6,10 @@
         </a>
 
         <div class="rounded-2xl border border-line bg-surface p-6 shadow-card">
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
-                <div>
-                    <p class="text-xs font-medium uppercase tracking-wide text-subtle">No. Transaksi</p>
-                    <p class="mt-1 text-lg font-semibold text-ink">{{ $transaction->transaction_code }}</p>
-                    <p class="mt-1 text-sm text-subtle">{{ $transaction->transacted_at->format('d/m/Y H:i') }}</p>
-                </div>
-                <x-status-badge
-                    :status="$transaction->source->value === 'simulation' ? 'simulation' : 'info'"
-                    :label="$transaction->source->value === 'simulation' ? 'Dummy/Simulasi' : 'Aktual'"
-                />
+            <div class="border-b border-line pb-4">
+                <p class="text-xs font-medium uppercase tracking-wide text-subtle">No. Transaksi</p>
+                <p class="mt-1 text-lg font-semibold text-ink">{{ $transaction->transaction_code }}</p>
+                <p class="mt-1 text-sm text-subtle">{{ $transaction->transacted_at->format('d/m/Y H:i') }}</p>
             </div>
 
             <div class="mt-4 overflow-x-auto">

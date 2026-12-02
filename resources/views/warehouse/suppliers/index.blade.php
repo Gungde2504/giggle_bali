@@ -8,7 +8,8 @@
             <div class="rounded-lg bg-danger/10 px-4 py-3 text-sm font-medium text-danger">{{ session('error') }}</div>
         @endif
 
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-end gap-2">
+            <x-export-buttons excel-url="{{ route('warehouse.suppliers.export.excel') }}" />
             <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-supplier')">
                 <x-icon name="plus" class="h-4 w-4" />
                 Tambah Pemasok

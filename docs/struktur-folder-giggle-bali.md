@@ -159,13 +159,17 @@ database/
 │   ├── 2026_xx_xx_create_stock_opname_items_table.php
 │   └── 2026_xx_xx_create_simulation_logs_table.php
 │
-├── seeders/
+├── seeders/   (snapshot Tahap 0 - daftar aktual sudah berkembang, lihat
+│   │           SEEDER-DATA-REAL.md & SEEDER-BOM-PRODUKSI.md untuk yang final)
 │   ├── DatabaseSeeder.php
-│   ├── RoleUserSeeder.php          # 4 role dummy: owner, admin, produksi, gudang
+│   ├── RoleUserSeeder.php          # 3 role: owner, produksi, gudang (admin dihapus - PENYESUAIAN-TA.md Bagian 1)
+│   ├── UnitSeeder.php
 │   ├── CategorySeeder.php
-│   ├── ProductSeeder.php
 │   ├── IngredientSeeder.php
-│   └── ProductRecipeSeeder.php     # contoh resep, ALUR §5
+│   ├── GelatoFlavorIngredientSeeder.php
+│   ├── ProductSeeder.php
+│   ├── SemiFinishedProductSeeder.php
+│   └── RecipeSeeder.php            # resep seluruh menu jual + produk semi-finished, SEEDER-BOM-PRODUKSI.md §4-5
 │
 └── factories/
     ├── ProductFactory.php

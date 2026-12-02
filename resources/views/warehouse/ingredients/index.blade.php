@@ -4,18 +4,40 @@
             <div class="rounded-lg bg-success/10 px-4 py-3 text-sm font-medium text-success">{{ session('status') }}</div>
         @endif
 
-        <div class="flex justify-end">
-            <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-ingredient')">
-                <x-icon name="plus" class="h-4 w-4" />
-                Tambah Bahan
-            </x-primary-button>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="Filter kategori bahan baku" class="flex flex-wrap items-center gap-2">
+                <a
+                    href="{{ route('warehouse.ingredients.index') }}"
+                    @if (! $activeCategoryId) aria-current="page" @endif
+                    class="focus-ring rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 {{ ! $activeCategoryId ? 'bg-gradient-primary text-white shadow-glow-sm' : 'text-subtle hover:bg-page hover:text-ink' }}"
+                >
+                    Semua
+                </a>
+                @foreach ($categories as $category)
+                    <a
+                        href="{{ route('warehouse.ingredients.index', ['category' => $category->id]) }}"
+                        @if ($activeCategoryId === $category->id) aria-current="page" @endif
+                        class="focus-ring rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 {{ $activeCategoryId === $category->id ? 'bg-gradient-primary text-white shadow-glow-sm' : 'text-subtle hover:bg-page hover:text-ink' }}"
+                    >
+                        {{ $category->name }}
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <x-export-buttons :excel-url="route('warehouse.ingredients.export.excel', request()->only('category'))" />
+                <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-ingredient')">
+                    <x-icon name="plus" class="h-4 w-4" />
+                    Tambah Bahan
+                </x-primary-button>
+            </div>
         </div>
 
         <x-data-table
             :headers="['Nama', 'Kategori', 'Stok', 'Batas Minimum', 'Kedaluwarsa', 'Status', ['label' => 'Aksi', 'align' => 'center']]"
             :empty="$ingredients->isEmpty()"
-            empty-title="Belum ada bahan baku"
-            empty-description="Tambahkan bahan baku agar bisa dipakai di resep dan pembelian."
+            :empty-title="$activeCategoryId ? 'Belum ada bahan baku di kategori ini' : 'Belum ada bahan baku'"
+            :empty-description="$activeCategoryId ? 'Tambahkan bahan baku baru di kategori ini atau pilih tab Semua.' : 'Tambahkan bahan baku agar bisa dipakai di resep dan pembelian.'"
         >
             <x-slot name="emptyAction">
                 <x-primary-button type="button" x-data="" x-on:click="$dispatch('open-modal', 'create-ingredient')">Tambah Bahan</x-primary-button>

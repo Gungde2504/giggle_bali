@@ -30,6 +30,17 @@
                     <x-input-error :messages="$errors->get('price')" class="mt-2" />
                 </div>
 
+                <div>
+                    <label for="is_semi_finished" class="flex items-start gap-2.5 rounded-lg border border-line bg-page px-3 py-2.5">
+                        <input id="is_semi_finished" type="checkbox" name="is_semi_finished" value="1" class="mt-0.5 rounded border-line text-brand focus:ring-brand" @checked(old('is_semi_finished'))>
+                        <span>
+                            <span class="block text-sm font-medium text-ink">Bahan Setengah Jadi (Batch Internal)</span>
+                            <span class="block text-xs text-subtle">Tidak dijual ke pelanggan dan tidak muncul di simulasi transaksi - hanya dipakai internal oleh Staff Produksi (mis. sirup, cold brew, gelato base).</span>
+                        </span>
+                    </label>
+                    <x-input-error :messages="$errors->get('is_semi_finished')" class="mt-2" />
+                </div>
+
                 <div class="flex items-center justify-end gap-2 border-t border-line pt-4">
                     <a href="{{ route('owner.menu.index') }}">
                         <x-secondary-button type="button"><x-icon name="x-mark" class="h-4 w-4" />Batal</x-secondary-button>

@@ -58,7 +58,7 @@
 
         <div>
             <h2 class="mb-3 text-sm font-semibold text-ink">Transaksi Terbaru (contoh)</h2>
-            <x-data-table :headers="['No. Transaksi', 'Waktu', 'Item', 'Total', 'Sumber', 'Status']">
+            <x-data-table :headers="['No. Transaksi', 'Waktu', 'Item', 'Total', 'Status']">
                 <x-slot name="toolbar">
                     <div class="relative w-full sm:max-w-xs">
                         <x-icon name="magnifying-glass" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
@@ -77,7 +77,6 @@
                     <td class="whitespace-nowrap px-4 py-3 text-subtle">23 Nov 2026, 09:12</td>
                     <td class="whitespace-nowrap px-4 py-3 text-subtle">3 item</td>
                     <td class="whitespace-nowrap px-4 py-3 tabular-nums text-ink">Rp 85.000</td>
-                    <td class="whitespace-nowrap px-4 py-3"><x-status-badge status="simulation" /></td>
                     <td class="whitespace-nowrap px-4 py-3"><x-status-badge status="success" label="Selesai" /></td>
                 </tr>
                 <tr data-row-reveal>
@@ -85,7 +84,6 @@
                     <td class="whitespace-nowrap px-4 py-3 text-subtle">23 Nov 2026, 09:40</td>
                     <td class="whitespace-nowrap px-4 py-3 text-subtle">1 item</td>
                     <td class="whitespace-nowrap px-4 py-3 tabular-nums text-ink">Rp 28.000</td>
-                    <td class="whitespace-nowrap px-4 py-3"><x-status-badge status="simulation" /></td>
                     <td class="whitespace-nowrap px-4 py-3"><x-status-badge status="warning" label="Diproses" /></td>
                 </tr>
             </x-data-table>

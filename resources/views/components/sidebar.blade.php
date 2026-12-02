@@ -18,11 +18,12 @@
                 ['label' => 'Laporan Penjualan', 'icon' => 'chart-bar', 'route' => 'owner.reports.sales'],
                 ['label' => 'Laporan Persediaan', 'icon' => 'cube', 'route' => 'owner.reports.inventory'],
                 ['label' => 'Laporan Produksi', 'icon' => 'beaker', 'route' => 'owner.reports.production'],
+                ['label' => 'Rekonsiliasi Bahan', 'icon' => 'arrow-path', 'route' => 'owner.reports.reconciliation'],
             ]],
         ],
         Role::StaffProduksi => [
             ['label' => 'Overview', 'items' => [
-                ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'dashboard'],
+                ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'production.dashboard'],
             ]],
             ['label' => 'Produksi', 'items' => [
                 ['label' => 'Resep / BOM', 'icon' => 'beaker', 'route' => 'production.recipes.index'],
@@ -33,7 +34,7 @@
         ],
         Role::StaffGudang => [
             ['label' => 'Overview', 'items' => [
-                ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'dashboard'],
+                ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'warehouse.dashboard'],
             ]],
             ['label' => 'Gudang', 'items' => [
                 ['label' => 'Bahan Baku', 'icon' => 'cube', 'route' => 'warehouse.ingredients.index'],

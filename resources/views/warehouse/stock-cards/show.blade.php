@@ -1,9 +1,15 @@
 <x-app-layout title="Kartu Stok" :description="$ingredient->name">
     <div class="space-y-4">
-        <a href="{{ route('warehouse.stock-cards.index') }}" class="focus-ring inline-flex items-center gap-1 rounded text-sm font-medium text-subtle hover:text-ink">
-            <x-icon name="chevron-down" class="h-4 w-4 rotate-90" />
-            Kembali ke daftar bahan
-        </a>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('warehouse.stock-cards.index') }}" class="focus-ring inline-flex items-center gap-1 rounded text-sm font-medium text-subtle hover:text-ink">
+                <x-icon name="chevron-down" class="h-4 w-4 rotate-90" />
+                Kembali ke daftar bahan
+            </a>
+            <x-export-buttons
+                :pdf-url="route('warehouse.stock-cards.export.pdf', $ingredient)"
+                :excel-url="route('warehouse.stock-cards.export.excel', $ingredient)"
+            />
+        </div>
 
         <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
             <p class="text-sm text-subtle">Stok Saat Ini</p>

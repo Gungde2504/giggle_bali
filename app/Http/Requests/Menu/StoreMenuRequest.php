@@ -25,6 +25,7 @@ class StoreMenuRequest extends FormRequest
                 Rule::exists('categories', 'id')->where(fn ($query) => $query->where('type', 'product')),
             ],
             'price' => ['required', 'numeric', 'min:0'],
+            'is_semi_finished' => ['sometimes', 'boolean'],
         ];
     }
 }

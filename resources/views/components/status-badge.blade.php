@@ -7,14 +7,11 @@
     // ikon yang sama persis dengan tombol aksi (gradient-add/-warn/-danger) -
     // satu bahasa visual, bukan warna pastel generik. Makna juga tidak cuma
     // dibawa warna (ikon beda per status - prinsip color-not-only).
-    // Status "meta" (simulasi/netral) sengaja dibuat redup & dashed border -
-    // FR-16: transaksi simulasi tidak boleh terlihat seperti data aktual.
     [$classes, $icon, $pulse, $defaultLabel] = match ($status) {
         'success' => ['bg-gradient-add text-white shadow-[0_3px_10px_-2px_rgba(5,150,105,0.5)]', 'clipboard-check', false, 'Berhasil'],
         'warning' => ['bg-gradient-warn text-white shadow-[0_3px_10px_-2px_rgba(217,119,6,0.5)]', 'arrow-path', true, 'Menunggu'],
         'danger' => ['bg-gradient-danger text-white shadow-[0_3px_10px_-2px_rgba(220,38,38,0.5)]', 'x-mark', false, 'Gagal'],
         'info' => ["$infoClasses text-white", 'power', false, 'Aktif'],
-        'simulation' => ['border border-dashed border-brand/40 bg-brand/5 text-brand', 'beaker', false, 'Dummy/Simulasi'],
         default => ['border border-line bg-page text-subtle', null, false, 'Netral'],
     };
 @endphp

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Warehouse;
 
+use App\Exports\SupplierExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Purchasing\StoreSupplierRequest;
 use App\Http\Requests\Purchasing\UpdateSupplierRequest;
 use App\Models\Supplier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * FR-33: kelola data pemasok.
@@ -19,6 +22,13 @@ class SupplierController extends Controller
         $suppliers = Supplier::orderBy('name')->paginate(15);
 
         return view('warehouse.suppliers.index', compact('suppliers'));
+    }
+
+    public function exportExcel(): BinaryFileResponse
+    {
+        $suppliers = Supplier::orderBy('name')->get();
+
+        return Excel::download(new SupplierExport($suppliers), 'pemasok-'.now()->format('Ymd').'.xlsx');
     }
 
     public function create(): View
