@@ -21,6 +21,11 @@ class SupplierSeeder extends Seeder
             ['name' => 'Pasar Buah Segar Badung', 'contact_person' => 'Bu Ayu', 'phone' => '081234500004'],
             ['name' => 'Distributor Gelato Paste Bali', 'contact_person' => 'Pak Putu', 'phone' => '081234500005'],
             ['name' => 'CV Kemasan Praktis', 'contact_person' => 'Bu Sri', 'phone' => '081234500006'],
+            // SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A.5: dulu dicatat sebagai
+            // pemasok "Adonan Croissant/Cinnamon Roll/Cookies Beku" - sekarang adonan
+            // dibuat sendiri (lihat LegacyIngredientCleanupSeeder), jadi pemasok ini
+            // seharusnya memasok bahan dasar baking (Tepung Terigu Protein Tinggi,
+            // Mentega Tawar, Ragi Instan, dst) + Biscof Spread/Choco Chip yang masih dibeli jadi.
             ['name' => 'Bakery Supply Denpasar', 'contact_person' => 'Pak Agus', 'phone' => '081234500007'],
             ['name' => 'Depo Air Mineral Giggle', 'contact_person' => 'Pak Nyoman', 'phone' => '081234500008'],
         ];

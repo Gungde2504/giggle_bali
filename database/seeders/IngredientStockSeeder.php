@@ -98,13 +98,19 @@ class IngredientStockSeeder extends Seeder
             'Sedotan' => [700, 100, null],
 
             // Bahan Pastry & Cookies
-            'Adonan Croissant Beku' => [150, 30, 60],
             'Cokelat Batang (Pain au Chocolate)' => [2000, 400, 180],
-            'Adonan Cinnamon Roll Beku' => [100, 20, 60],
-            'Adonan Cookies Beku' => [150, 30, 60],
             'Biscof Spread' => [2000, 400, 180],
             'Double Choco Chip' => [2000, 400, 180],
             'White Chocolate Chip' => [2000, 400, 180],
+
+            // SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A.2/A.5: "Adonan
+            // Croissant/Cinnamon Roll/Cookies Beku" (nama lama, dibeli jadi) sudah
+            // dinonaktifkan - diganti 3 ingredient hasil adonan buatan sendiri, pola
+            // sama seperti Cold Brew/Gelato Base (current_stock = 0 dulu, diisi
+            // otomatis saat SEEDER-BOM-PRODUKSI.md Bagian 6 dikerjakan).
+            'Lembaran Adonan Croissant' => [0, 0, null],
+            'Gulungan Adonan Cinnamon' => [0, 0, null],
+            'Adonan Cookies Siap Panggang' => [0, 0, null],
         ];
     }
 }

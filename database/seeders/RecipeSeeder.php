@@ -43,36 +43,45 @@ class RecipeSeeder extends Seeder
      */
     private function recipes(): array
     {
+        // Bagian B.1: "Stiker Label Cup" ditambahkan langsung di templateA-F (bukan
+        // per produk) supaya otomatis cascade ke SEMUA minuman yang pakai Cup Minuman
+        // 16oz/22oz - sesuai aturan dokumen "branding standar coffee shop".
         $templateA = [
             ['ingredient' => 'Biji Kopi (Espresso Base)', 'quantity' => 18],
             ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 150],
             ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
             ['ingredient' => 'Tutup Cup', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $templateB = [
             ['ingredient' => 'Biji Kopi (Espresso Base)', 'quantity' => 18],
             ['ingredient' => 'Air Mineral', 'quantity' => 120],
             ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $templateC = [
             ['ingredient' => 'Bubuk Matcha', 'quantity' => 8],
             ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 150],
             ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $templateD = [
             ['ingredient' => 'Air Mineral', 'quantity' => 150],
             ['ingredient' => 'Es Batu', 'quantity' => 120],
             ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $templateE = [
             ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 100],
             ['ingredient' => 'Es Batu', 'quantity' => 150],
             ['ingredient' => 'Cup Minuman 22oz', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $templateF = [
             ['ingredient' => 'Bubuk Cokelat', 'quantity' => 25],
             ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 150],
             ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+            ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
         ];
         $ice = [
             ['ingredient' => 'Es Batu', 'quantity' => 100],
@@ -98,9 +107,31 @@ class RecipeSeeder extends Seeder
             'Americano Coco' => [...$templateA, ['ingredient' => 'Bubuk Cokelat', 'quantity' => 5]],
             'Mocca Ice' => [...$templateA, ...$ice, ['ingredient' => 'Bubuk Cokelat', 'quantity' => 10]],
             'Mocca Hot' => [...$templateA, ['ingredient' => 'Bubuk Cokelat', 'quantity' => 10]],
+            // Dirty Latte: Bagian B.2 menandai "Krim Kocok: 15 g" sebagai topping
+            // OPSIONAL untuk kategori "indulgent drink" ini (sama seperti Mont
+            // Blanc/Butterscotch) - sengaja TIDAK ditambahkan, tunggu keputusan Owner.
             'Dirty Latte' => [...$templateA, ['ingredient' => 'Bubuk Cokelat', 'quantity' => 10], ['ingredient' => 'Sirup Caramel', 'quantity' => 10]],
-            'Affogato' => $templateA,
-            'Mont Blanc' => $templateA,
+            // Affogato: SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian B.2 - definisi asli
+            // espresso dituang di atas gelato vanilla, BUKAN espresso+susu seperti
+            // templateA. Resep diganti TOTAL (bukan nambah), Susu UHT Full Cream dan
+            // Tutup Cup dihapus. "Sendok Gelato" (sempat TODO di Bagian B.2 - ingredient
+            // belum ada) + "Stiker Label Cup" ditambahkan sekarang karena Bagian B.1
+            // sudah selesai.
+            'Affogato' => [
+                ['ingredient' => 'Biji Kopi (Espresso Base)', 'quantity' => 18],
+                ['ingredient' => self::GELATO_BASE, 'quantity' => 28],
+                ['ingredient' => 'Vanilla', 'quantity' => 12],
+                ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+                ['ingredient' => 'Sendok Gelato', 'quantity' => 1],
+                ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
+            ],
+            // Mont Blanc: nama ini berarti kopi + krim kastanye + whipped cream, bukan
+            // sekadar latte biasa - tambah 2 topping ke templateA (Bagian B.2).
+            'Mont Blanc' => [
+                ...$templateA,
+                ['ingredient' => 'Krim Kastanye (Chestnut Cream)', 'quantity' => 20],
+                ['ingredient' => 'Krim Kocok (Whipped Cream)', 'quantity' => 15],
+            ],
             'Butterscotch' => [...$templateA, ['ingredient' => 'Sirup Butterscotch', 'quantity' => 15]],
             'Hazelnut' => [...$templateA, ['ingredient' => 'Sirup Hazelnut', 'quantity' => 15]],
             'Seasalt Caramel' => [...$templateA, ['ingredient' => 'Sirup Caramel', 'quantity' => 15], ['ingredient' => 'Garam (Seasalt Caramel)', 'quantity' => 1]],
@@ -117,22 +148,30 @@ class RecipeSeeder extends Seeder
             // Matcha Cloud: "+ Susu UHT tambahan 50 ml" digabung ke base (150+50=200ml),
             // bukan 2 baris terpisah untuk ingredient yang sama (lihat aturan "duplicate
             // ingredient in same recipe is rejected").
+            // Bagian B.2: nama "cloud" berarti ada lapisan foam/krim di atas - tambah
+            // Krim Kocok, resep sebelumnya tidak punya bahan topping apa pun.
             'Matcha Cloud' => [
                 ['ingredient' => 'Bubuk Matcha', 'quantity' => 8],
                 ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 200],
                 ['ingredient' => 'Cup Minuman 16oz', 'quantity' => 1],
+                ['ingredient' => 'Krim Kocok (Whipped Cream)', 'quantity' => 20],
+                ['ingredient' => 'Stiker Label Cup', 'quantity' => 1],
             ],
 
             // Template D - Soda
-            'Blue Berry Soda' => [...$templateD, ['ingredient' => 'Sirup Blueberry', 'quantity' => 30]],
-            'Strawberry Soda' => [...$templateD, ['ingredient' => 'Sirup Strawberry', 'quantity' => 30]],
+            // Bagian B.3: + Sirup Gula Dasar (Simple Syrup) 15 ml - pemanis netral
+            // dasar, terpisah dari sirup rasa. Sengaja TIDAK ditambahkan ke resep kopi
+            // dasar (Americano Ice, dll) - menu sudah punya Palm Sugar/Vanilla Syrup
+            // sebagai Add On berbayar terpisah, kopi dasar memang didesain tawar.
+            'Blue Berry Soda' => [...$templateD, ['ingredient' => 'Sirup Blueberry', 'quantity' => 30], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
+            'Strawberry Soda' => [...$templateD, ['ingredient' => 'Sirup Strawberry', 'quantity' => 30], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
 
             // Template E - Smoothies
-            'Banana Smoothie' => [...$templateE, ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 100]],
-            'Mango Smoothie' => [...$templateE, ['ingredient' => 'Buah Mangga (Smoothie)', 'quantity' => 100]],
-            'Banana Strawberry Smoothie' => [...$templateE, ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 60], ['ingredient' => 'Sirup Strawberry', 'quantity' => 40]],
-            'Dragon Strawberry Smoothie' => [...$templateE, ['ingredient' => 'Buah Naga/Dragon Fruit (Smoothie)', 'quantity' => 60], ['ingredient' => 'Sirup Strawberry', 'quantity' => 40]],
-            'Dragon Banana' => [...$templateE, ['ingredient' => 'Buah Naga/Dragon Fruit (Smoothie)', 'quantity' => 60], ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 40]],
+            'Banana Smoothie' => [...$templateE, ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 100], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
+            'Mango Smoothie' => [...$templateE, ['ingredient' => 'Buah Mangga (Smoothie)', 'quantity' => 100], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
+            'Banana Strawberry Smoothie' => [...$templateE, ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 60], ['ingredient' => 'Sirup Strawberry', 'quantity' => 40], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
+            'Dragon Strawberry Smoothie' => [...$templateE, ['ingredient' => 'Buah Naga/Dragon Fruit (Smoothie)', 'quantity' => 60], ['ingredient' => 'Sirup Strawberry', 'quantity' => 40], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
+            'Dragon Banana' => [...$templateE, ['ingredient' => 'Buah Naga/Dragon Fruit (Smoothie)', 'quantity' => 60], ['ingredient' => 'Buah Pisang (Smoothie)', 'quantity' => 40], ['ingredient' => 'Sirup Gula Dasar (Simple Syrup)', 'quantity' => 15]],
 
             // Template F - Chocolate
             'Chocolate Hot' => $templateF,
@@ -140,76 +179,102 @@ class RecipeSeeder extends Seeder
             'Blue Berry Choco' => [...$templateF, ['ingredient' => 'Sirup Blueberry', 'quantity' => 15]],
 
             // Template G - Giggle Gelato
+            // Bagian B.1: "Sendok Gelato" untuk gelato dalam cup (dimakan pakai sendok,
+            // bukan cone); "Tisu" untuk gelato dalam cone (dimakan tangan).
             'Small Cup [2 Flavor]' => [
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 80],
                 ['ingredient' => 'Cup Kecil (Small Cup)', 'quantity' => 1],
+                ['ingredient' => 'Sendok Gelato', 'quantity' => 1],
             ],
             'Large Cup [4 Flavor]' => [
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 160],
                 ['ingredient' => 'Cup Besar (Large Cup)', 'quantity' => 1],
+                ['ingredient' => 'Sendok Gelato', 'quantity' => 1],
             ],
             'Sugar Cone [2 Flavor]' => [
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 80],
                 ['ingredient' => 'Sugar Cone', 'quantity' => 1],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Maxy Cone [2 Flavor]' => [
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 100],
                 ['ingredient' => 'Maxy Cone', 'quantity' => 1],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
-            // Dokumen tidak mencantumkan item kemasan untuk baris ini (beda dari baris
-            // Template G lain yang semua punya kemasan) - diikuti literal, bukan ditambah
-            // sendiri; tandai untuk divalidasi Staff Produksi/Owner.
+            // Dokumen menandai baris ini "belum jelas kemasannya, jangan ditebak" -
+            // dikonfirmasi user (2026-12-02): diperlakukan sama seperti gelato dalam
+            // cup lain (Small Cup/Large Cup) - Cup Kecil (Small Cup) + Sendok Gelato,
+            // bukan Stiker Label Cup (bukan Cup Minuman).
             'Pistachio [1 Scoop]' => [
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 50],
                 ['ingredient' => 'Pistachio', 'quantity' => 15],
+                ['ingredient' => 'Cup Kecil (Small Cup)', 'quantity' => 1],
+                ['ingredient' => 'Sendok Gelato', 'quantity' => 1],
             ],
 
             // Template H - Pastry & Cookies
+            // SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A.4: ingredient "Adonan
+            // .../.Beku" diganti ke ingredient hasil adonan buatan sendiri (Bagian
+            // A.2) - "Adonan Croissant Beku"/dst sudah dinonaktifkan
+            // (LegacyIngredientCleanupSeeder), jangan dipakai lagi di sini.
+            // Bagian B.1: "Kantong Kertas Pastry" untuk semua Pastry, "Tisu" untuk
+            // semua Premium Soft Cookies (dimakan tangan).
             'Almond Croissant' => [
-                ['ingredient' => 'Adonan Croissant Beku', 'quantity' => 1],
+                ['ingredient' => 'Lembaran Adonan Croissant', 'quantity' => 1],
+                ['ingredient' => 'Kantong Kertas Pastry', 'quantity' => 1],
             ],
             'Pain Au Chocolate' => [
-                ['ingredient' => 'Adonan Croissant Beku', 'quantity' => 1],
+                ['ingredient' => 'Lembaran Adonan Croissant', 'quantity' => 1],
                 ['ingredient' => 'Cokelat Batang (Pain au Chocolate)', 'quantity' => 20],
+                ['ingredient' => 'Kantong Kertas Pastry', 'quantity' => 1],
             ],
             'Cinnamon Roll' => [
-                ['ingredient' => 'Adonan Cinnamon Roll Beku', 'quantity' => 1],
+                ['ingredient' => 'Gulungan Adonan Cinnamon', 'quantity' => 1],
+                ['ingredient' => 'Kantong Kertas Pastry', 'quantity' => 1],
             ],
             'Plain Butter Croissant' => [
-                ['ingredient' => 'Adonan Croissant Beku', 'quantity' => 1],
+                ['ingredient' => 'Lembaran Adonan Croissant', 'quantity' => 1],
+                ['ingredient' => 'Kantong Kertas Pastry', 'quantity' => 1],
             ],
             'Plain Butter Croissant (With Gelato)' => [
-                ['ingredient' => 'Adonan Croissant Beku', 'quantity' => 1],
+                ['ingredient' => 'Lembaran Adonan Croissant', 'quantity' => 1],
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 50],
+                ['ingredient' => 'Kantong Kertas Pastry', 'quantity' => 1],
             ],
             'Biscof Cookies' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'Biscof Spread', 'quantity' => 20],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Biscof Cookies (With Gelato)' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'Biscof Spread', 'quantity' => 20],
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 50],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Double Choco Cookies' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'Double Choco Chip', 'quantity' => 20],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Double Choco Cookies (With Gelato)' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'Double Choco Chip', 'quantity' => 20],
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 50],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Matcha White Chocolate' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'White Chocolate Chip', 'quantity' => 15],
                 ['ingredient' => 'Bubuk Matcha', 'quantity' => 5],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
             'Matcha White Chocolate (With Gelato)' => [
-                ['ingredient' => 'Adonan Cookies Beku', 'quantity' => 1],
+                ['ingredient' => 'Adonan Cookies Siap Panggang', 'quantity' => 1],
                 ['ingredient' => 'White Chocolate Chip', 'quantity' => 15],
                 ['ingredient' => 'Bubuk Matcha', 'quantity' => 5],
                 ['ingredient' => self::GELATO_BASE, 'quantity' => 50],
+                ['ingredient' => 'Tisu', 'quantity' => 1],
             ],
 
             // Template I - Add On (1:1 bahan itu sendiri). "Extra Flavor" sengaja TIDAK
@@ -235,6 +300,41 @@ class RecipeSeeder extends Seeder
             'Gelato Base Mix (Batch Pagi)' => [
                 ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 700],
                 ['ingredient' => 'Gula Aren/Palm Sugar', 'quantity' => 300],
+            ],
+
+            // SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A.3: resep produksi adonan
+            // pastry (dari bahan dasar) - placeholder, wajib divalidasi Staff Produksi.
+            'Adonan Croissant (Batch Pagi)' => [
+                ['ingredient' => 'Tepung Terigu Protein Tinggi', 'quantity' => 1000],
+                ['ingredient' => 'Mentega Tawar (Unsalted Butter)', 'quantity' => 600],
+                ['ingredient' => 'Gula Pasir', 'quantity' => 100],
+                ['ingredient' => 'Ragi Instan', 'quantity' => 15],
+                ['ingredient' => 'Garam', 'quantity' => 15],
+                ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 300],
+                ['ingredient' => 'Air Mineral', 'quantity' => 200],
+                ['ingredient' => 'Telur Ayam (Kocok Lepas)', 'quantity' => 100],
+            ],
+            'Adonan Cinnamon Roll (Batch Pagi)' => [
+                ['ingredient' => 'Tepung Terigu Protein Tinggi', 'quantity' => 900],
+                ['ingredient' => 'Mentega Tawar (Unsalted Butter)', 'quantity' => 300],
+                ['ingredient' => 'Gula Pasir', 'quantity' => 150],
+                ['ingredient' => 'Gula Coklat/Brown Sugar', 'quantity' => 150],
+                ['ingredient' => 'Ragi Instan', 'quantity' => 12],
+                ['ingredient' => 'Garam', 'quantity' => 10],
+                ['ingredient' => 'Susu UHT Full Cream', 'quantity' => 350],
+                ['ingredient' => 'Telur Ayam (Kocok Lepas)', 'quantity' => 100],
+                ['ingredient' => 'Bubuk Kayu Manis', 'quantity' => 30],
+            ],
+            'Adonan Cookies (Batch Pagi)' => [
+                ['ingredient' => 'Tepung Terigu Protein Tinggi', 'quantity' => 750],
+                ['ingredient' => 'Mentega Tawar (Unsalted Butter)', 'quantity' => 450],
+                ['ingredient' => 'Gula Pasir', 'quantity' => 300],
+                ['ingredient' => 'Gula Coklat/Brown Sugar', 'quantity' => 200],
+                ['ingredient' => 'Telur Ayam (Kocok Lepas)', 'quantity' => 100],
+                ['ingredient' => 'Baking Soda', 'quantity' => 5],
+                ['ingredient' => 'Baking Powder', 'quantity' => 5],
+                ['ingredient' => 'Garam', 'quantity' => 8],
+                ['ingredient' => 'Bubuk Vanili', 'quantity' => 10],
             ],
         ];
     }

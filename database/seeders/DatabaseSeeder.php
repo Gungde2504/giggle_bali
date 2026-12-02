@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             RecipeSeeder::class,
             PurchaseOrderSeeder::class,
             StockOpnameSeeder::class,
+            LegacyIngredientCleanupSeeder::class,
         ]);
     }
 }

@@ -26,6 +26,11 @@ class SemiFinishedProductSeeder extends Seeder
         $products = [
             ['name' => 'Cold Brew Concentrate (Batch Pagi)', 'category' => 'Classic Coffee'],
             ['name' => 'Gelato Base Mix (Batch Pagi)', 'category' => 'Giggle Gelato'],
+            // SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A.2: adonan pastry yang
+            // sekarang dibuat sendiri dari bahan dasar (bukan lagi beli jadi).
+            ['name' => 'Adonan Croissant (Batch Pagi)', 'category' => 'Pastry'],
+            ['name' => 'Adonan Cinnamon Roll (Batch Pagi)', 'category' => 'Pastry'],
+            ['name' => 'Adonan Cookies (Batch Pagi)', 'category' => 'Premium Soft Cookies'],
         ];
 
         foreach ($products as $item) {

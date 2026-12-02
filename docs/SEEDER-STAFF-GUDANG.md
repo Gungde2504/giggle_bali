@@ -51,7 +51,7 @@ manual), tidak melalui alur Purchase Order.
 | Pasar Buah Segar Badung | Bu Ayu | 081234500004 | Buah Pisang, Mangga, Dragon Fruit |
 | Distributor Gelato Paste Bali | Pak Putu | 081234500005 | 14 Rasa Gelato (Vanilla, Pistachio, Nutella, dst) |
 | CV Kemasan Praktis | Bu Sri | 081234500006 | Cup, Tutup, Sedotan, Sugar Cone, Maxy Cone |
-| Bakery Supply Denpasar | Pak Agus | 081234500007 | Adonan Croissant/Cinnamon Roll/Cookies Beku, Biscof Spread, Choco Chip |
+| Bakery Supply Denpasar | Pak Agus | 081234500007 | Bahan dasar baking (Tepung Terigu Protein Tinggi, Mentega Tawar, Ragi Instan, dst - lihat SEEDER-BAHAN-PENDUKUNG-DAN-ADONAN.md Bagian A), Biscof Spread, Choco Chip |
 | Depo Air Mineral Giggle | Pak Nyoman | 081234500008 | Air Mineral galon |
 
 - [x] Buat `database/seeders/SupplierSeeder.php` — insert 8 pemasok di atas.
